@@ -42,7 +42,7 @@
         }
       }
     };
-  </script>
+  
 
   <style>
     .islamic-pattern {
@@ -4964,6 +4964,98 @@ CREATE TABLE audit_logs (
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
+  <script>
+  const SUPABASE_URL = 'https://lcnaymlmrtdahxdzklsf.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjbmF5bWxtcnRkYWh4ZHprbHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI3MDgsImV4cCI6MjExMjI4ODcwOH0.CgZgcaRr-LD7Z-E-SYjYgrSQ7kczj70ZQ2Otng1nKFA';
+  const SUPABASE_STATE_ID = 'main_state';
+
+  function isSupabaseConfigured() {
+    return (
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('https://lcnaymlmrtdahxdzklsf.supabase.co') &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjbmF5bWxtcnRkYWh4ZHprbHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI3MDgsImV4cCI6MjExMjI4ODcwOH0.CgZgcaRr-LD7Z-E-SYjYgrSQ7kczj70ZQ2Otng1nKFA')
+    );
+  }
+
+  async function pullStateFromSupabase() {
+    if (!isSupabaseConfigured()) return false;
+    try {
+      const endpoint = `${SUPABASE_URL}/rest/v1/mosque_app_state?id=eq.${encodeURIComponent(SUPABASE_STATE_ID)}&select=payload,updated_at`;
+      const res = await fetch(endpoint, {
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      });
+      if (!res.ok) return false;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+        const remotePayload = rows[0].payload;
+        if (remotePayload && typeof remotePayload === 'object' && remotePayload.mosque_profile) {
+          ensureProfileFinanceDefaults(remotePayload);
+          AppState.db = remotePayload;
+          safeSetItem(STORAGE_KEY, JSON.stringify(AppState.db), false);
+          applySeoSettings();
+          renderApp();
+          return true;
+        }
+      }
+    } catch (err) {
+      console.warn('Gagal mengambil data dari Supabase:', err);
+    }
+    return false;
+  }
+
+  async function pushStateToSupabase() {
+    if (!isSupabaseConfigured() || !AppState.db) return false;
+    try {
+      const endpoint = `${SUPABASE_URL}/rest/v1/mosque_app_state?on_conflict=id`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify([
+          {
+            id: SUPABASE_STATE_ID,
+            payload: AppState.db,
+            updated_at: new Date().toISOString()
+          }
+        ])
+      });
+      return res.ok;
+    } catch (err) {
+      console.warn('Gagal menyimpan data ke Supabase:', err);
+      return false;
+    }
+  }
+
+  const _originalPersistDb = typeof persistDb === 'function' ? persistDb : null;
+  if (_originalPersistDb) {
+    persistDb = function(updateTimestamp = true) {
+      _originalPersistDb(updateTimestamp);
+      if (isSupabaseConfigured()) {
+        pushStateToSupabase().then((ok) => {
+          if (!ok) {
+            showToast('Tersimpan lokal; periksa koneksi atau kebijakan RLS Supabase.', 'warning');
+          }
+        });
+      }
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      if (isSupabaseConfigured()) {
+        pullStateFromSupabase();
+      }
+    }, 250);
+  });
+</script>
   </script>
 </body>
 </html>
