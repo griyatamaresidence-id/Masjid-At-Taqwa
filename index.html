@@ -4968,5 +4968,107 @@ CREATE TABLE audit_logs (
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
+  <script>
+  const SUPABASE_URL = 'https://lcnaymlmrtdahxdzklsf.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjbmF5bWxtcnRkYWh4ZHprbHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI3MDgsImV4cCI6MjExMjI4ODcwOH0.CgZgcaRr-LD7Z-E-SYjYgrSQ7kczj70ZQ2Otng1nKFA';
+  const SUPABASE_STATE_ID = 'main_state';
+
+  function isSupabaseConfigured() {
+    return (
+      typeof SUPABASE_URL === 'string' &&
+      typeof SUPABASE_ANON_KEY === 'string' &&
+      SUPABASE_URL.startsWith('https://') &&
+      SUPABASE_URL.includes('.supabase.co') &&
+      !SUPABASE_URL.includes('YOUR_PROJECT_REF') &&
+      SUPABASE_ANON_KEY.trim().length > 20 &&
+      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY')
+    );
+  }
+
+  async function pullStateFromSupabase() {
+    if (!isSupabaseConfigured()) return false;
+    try {
+      const url = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/mosque_app_state?id=eq.${encodeURIComponent(SUPABASE_STATE_ID)}&select=payload,updated_at`;
+      const res = await fetch(url, {
+        headers: {
+          'apikey': SUPABASE_ANON_KEY.trim(),
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY.trim()}`
+        }
+      });
+      if (!res.ok) {
+        console.warn('HTTP saat pullStateFromSupabase:', res.status);
+        return false;
+      }
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+        const remote = rows[0].payload;
+        if (remote && typeof remote === 'object' && remote.mosque_profile) {
+          ensureProfileFinanceDefaults(remote);
+          AppState.db = remote;
+          safeSetItem(STORAGE_KEY, JSON.stringify(AppState.db), false);
+          applySeoSettings();
+          renderApp();
+          return true;
+        }
+      }
+    } catch (err) {
+      console.warn('Error pullStateFromSupabase:', err);
+    }
+    return false;
+  }
+
+  async function pushStateToSupabase() {
+    if (!isSupabaseConfigured() || !AppState.db) return false;
+    try {
+      const url = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/mosque_app_state?on_conflict=id`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY.trim(),
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY.trim()}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify([
+          {
+            id: SUPABASE_STATE_ID,
+            payload: AppState.db,
+            updated_at: new Date().toISOString()
+          }
+        ])
+      });
+      if (!res.ok) {
+        console.warn('HTTP saat pushStateToSupabase:', res.status);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      console.warn('Error pushStateToSupabase:', err);
+      return false;
+    }
+  }
+
+  const _basePersistDb = typeof persistDb === 'function' ? persistDb : null;
+  if (_basePersistDb) {
+    persistDb = function(updateTimestamp = true) {
+      _basePersistDb(updateTimestamp);
+      if (isSupabaseConfigured()) {
+        pushStateToSupabase().then((ok) => {
+          if (!ok) {
+            showToast('Tersimpan di browser; cek URL, ANON KEY, atau RLS Supabase.', 'warning');
+          }
+        });
+      }
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      if (isSupabaseConfigured()) {
+        pullStateFromSupabase();
+      }
+    }, 300);
+  });
+</script>
 </body>
 </html>
