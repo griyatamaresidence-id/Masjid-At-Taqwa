@@ -17,7 +17,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
-  <!-- Konfigurasi Tailwind CSS (ditutup dengan </script> dengan benar) -->
+  <!-- Konfigurasi Tailwind CSS -->
   <script>
     tailwind.config = {
       theme: {
@@ -123,8 +123,167 @@
   <div id="app-root" class="flex-1 flex flex-col"></div>
 
   <script>
+    // =========================================================================
+    // KONFIGURASI SUPABASE (ISI 2 BARIS INI SESUAI PROJECT SETTINGS -> API)
+    // =========================================================================
+    const SUPABASE_URL = 'https://lcnaymlmrtdahxdzklsf.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjbmF5bWxtcnRkYWh4ZHprbHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI3MDgsImV4cCI6MjExMjI4ODcwOH0.CgZgcaRr-LD7Z-E-SYjYgrSQ7kczj70ZQ2Otng1nKFA';
+    const SUPABASE_STATE_ID = 'main_state';
+
     const STORAGE_KEY = 'masjid_cms_rel_db_v1';
     const SESSION_KEY = 'masjid_cms_admin_session_v1';
+
+    let CloudSyncStatus = {
+      configured: false,
+      state: 'idle', // 'idle' | 'syncing' | 'synced' | 'error'
+      lastSyncedAt: null,
+      lastError: ''
+    };
+
+    function isSupabaseConfigured() {
+      return (
+        typeof SUPABASE_URL === 'string' &&
+        typeof SUPABASE_ANON_KEY === 'string' &&
+        SUPABASE_URL.trim().startsWith('https://') &&
+        SUPABASE_URL.includes('.supabase.co') &&
+        !SUPABASE_URL.includes('YOUR_PROJECT_REF') &&
+        SUPABASE_ANON_KEY.trim().length > 20 &&
+        !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY')
+      );
+    }
+
+    async function pullStateFromSupabase(silent = true) {
+      CloudSyncStatus.configured = isSupabaseConfigured();
+      if (!CloudSyncStatus.configured) return false;
+
+      CloudSyncStatus.state = 'syncing';
+      try {
+        const cleanUrl = SUPABASE_URL.trim().replace(/\/+$/, '');
+        const cleanKey = SUPABASE_ANON_KEY.trim();
+        const endpoint = `${cleanUrl}/rest/v1/mosque_app_state?id=eq.${encodeURIComponent(SUPABASE_STATE_ID)}&select=payload,updated_at`;
+
+        const res = await fetch(endpoint, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: {
+            'apikey': cleanKey,
+            'Authorization': `Bearer ${cleanKey}`,
+            'Cache-Control': 'no-cache'
+          }
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          CloudSyncStatus.state = 'error';
+          CloudSyncStatus.lastError = `HTTP ${res.status}: ${errText}`;
+          console.warn('Gagal pullStateFromSupabase:', CloudSyncStatus.lastError);
+          if (!silent) showToast(`Gagal mengambil data cloud (${res.status}).`, 'error');
+          return false;
+        }
+
+        const rows = await res.json();
+        CloudSyncStatus.state = 'synced';
+        CloudSyncStatus.lastSyncedAt = new Date().toISOString();
+        CloudSyncStatus.lastError = '';
+
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          const remotePayload = rows[0].payload;
+          if (remotePayload && typeof remotePayload === 'object' && remotePayload.mosque_profile) {
+            ensureProfileFinanceDefaults(remotePayload);
+            AppState.db = remotePayload;
+            safeSetItem(STORAGE_KEY, JSON.stringify(AppState.db), false);
+            applySeoSettings();
+            renderApp();
+            if (!silent) showToast('Data terbaru berhasil ditarik dari Supabase!', 'success');
+            return true;
+          }
+        }
+        return false;
+      } catch (err) {
+        CloudSyncStatus.state = 'error';
+        CloudSyncStatus.lastError = err?.message || 'Network error';
+        console.warn('Error pullStateFromSupabase:', err);
+        if (!silent) showToast(`Error koneksi Supabase: ${CloudSyncStatus.lastError}`, 'error');
+        return false;
+      }
+    }
+
+    async function pushStateToSupabase(showSuccessToast = false) {
+      CloudSyncStatus.configured = isSupabaseConfigured();
+      if (!CloudSyncStatus.configured || !AppState.db) return false;
+
+      CloudSyncStatus.state = 'syncing';
+      updateCloudBadgeDom();
+
+      try {
+        const cleanUrl = SUPABASE_URL.trim().replace(/\/+$/, '');
+        const cleanKey = SUPABASE_ANON_KEY.trim();
+        const endpoint = `${cleanUrl}/rest/v1/mosque_app_state?on_conflict=id`;
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'apikey': cleanKey,
+            'Authorization': `Bearer ${cleanKey}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify([
+            {
+              id: SUPABASE_STATE_ID,
+              payload: AppState.db,
+              updated_at: new Date().toISOString()
+            }
+          ])
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          CloudSyncStatus.state = 'error';
+          CloudSyncStatus.lastError = `HTTP ${res.status}: ${errText}`;
+          console.warn('Gagal pushStateToSupabase:', CloudSyncStatus.lastError);
+          updateCloudBadgeDom();
+          showToast(`Gagal sinkron ke Supabase (${res.status}): ${errText.slice(0, 90)}`, 'warning');
+          return false;
+        }
+
+        CloudSyncStatus.state = 'synced';
+        CloudSyncStatus.lastSyncedAt = new Date().toISOString();
+        CloudSyncStatus.lastError = '';
+        updateCloudBadgeDom();
+        if (showSuccessToast) {
+          showToast('Data berhasil disinkronkan ke Cloud Supabase!', 'success');
+        }
+        return true;
+      } catch (err) {
+        CloudSyncStatus.state = 'error';
+        CloudSyncStatus.lastError = err?.message || 'Network error';
+        console.warn('Error pushStateToSupabase:', err);
+        updateCloudBadgeDom();
+        showToast(`Gagal mengirim ke Supabase: ${CloudSyncStatus.lastError}`, 'warning');
+        return false;
+      }
+    }
+
+    function updateCloudBadgeDom() {
+      const badgeEl = document.getElementById('cloud-sync-badge');
+      if (!badgeEl) return;
+      if (!isSupabaseConfigured()) {
+        badgeEl.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold';
+        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Mode Lokal (URL/Key Belum Diisi)</span>`;
+        return;
+      }
+      if (CloudSyncStatus.state === 'syncing') {
+        badgeEl.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold';
+        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span><span>Menyinkronkan Cloud...</span>`;
+      } else if (CloudSyncStatus.state === 'error') {
+        badgeEl.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold';
+        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>Gagal Sinkron Cloud</span>`;
+      } else {
+        badgeEl.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldDeep border border-emerald-200 text-xs font-semibold';
+        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Tersinkron Supabase</span>`;
+      }
+    }
 
     const memoryFallbackStore = {
       [STORAGE_KEY]: null,
@@ -296,9 +455,7 @@
           const hashArray = Array.from(new Uint8Array(digestBuffer));
           const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
           return { salt, hash: hashHex };
-        } catch (e) {
-          // Fallback to pure JS SHA-256
-        }
+        } catch (e) {}
       }
 
       const utf8Bytes = new TextEncoder().encode(payload);
@@ -817,10 +974,10 @@
           }
           ensureProfileFinanceDefaults(parsedDb);
           AppState.db = parsedDb;
-          persistDb(false);
+          persistDb(false, false);
         } else {
           AppState.db = await createDefaultDatabase();
-          persistDb(false);
+          persistDb(false, false);
         }
 
         const rawSession = safeGetItem(SESSION_KEY, true);
@@ -843,21 +1000,28 @@
       } catch (err) {
         console.error('Error initializing database:', err);
         AppState.db = await createDefaultDatabase();
-        persistDb(false);
+        persistDb(false, false);
         showToast('Database diinisialisasi ulang dengan data awal.', 'warning');
       }
 
       applySeoSettings();
       renderApp();
+
+      if (isSupabaseConfigured()) {
+        await pullStateFromSupabase(true);
+      }
     }
 
-    function persistDb(updateTimestamp = true) {
+    function persistDb(updateTimestamp = true, syncCloud = true) {
       try {
         if (updateTimestamp && AppState.db?.meta) {
           AppState.db.meta.lastUpdated = new Date().toISOString();
         }
         safeSetItem(STORAGE_KEY, JSON.stringify(AppState.db), false);
         applySeoSettings();
+        if (syncCloud && isSupabaseConfigured()) {
+          pushStateToSupabase(false);
+        }
       } catch (err) {
         console.error('Failed saving database:', err);
         showToast('Penyimpanan penuh atau dibatasi browser. Menggunakan mode memori aktif.', 'warning');
@@ -1136,6 +1300,7 @@
           root.innerHTML = renderAdminDashboardShell();
           bindAdminShellEvents();
           bindAdminSubViewEvents();
+          updateCloudBadgeDom();
         }
       } else {
         root.innerHTML = renderPublicLayout();
@@ -1288,7 +1453,7 @@
                     <span class="truncate">${escapeHtml(ws.email)}</span>
                   </p>
                   <p class="flex items-center gap-2">
-                    <i data-lucide="instagram" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                    <i data-lucide="at-sign" class="w-4 h-4 text-amber-300 shrink-0"></i>
                     <span>${escapeHtml(ws.instagram)}</span>
                   </p>
                 </div>
@@ -1644,7 +1809,7 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-3 bg-white/10 rounded-xl p-3 border border-white/10">
-                    <i data-lucide="instagram" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                    <i data-lucide="at-sign" class="w-4 h-4 text-amber-300 shrink-0"></i>
                     <div>
                       <div class="text-xs text-emerald-200">Instagram &amp; Media Sosial</div>
                       <div class="font-semibold">${escapeHtml(ws.instagram)} • ${escapeHtml(ws.youtubeChannel || '-')}</div>
@@ -2507,7 +2672,7 @@
             if (!Array.isArray(AppState.db?.users) || AppState.db.users.length === 0) {
               const fresh = await createDefaultDatabase();
               AppState.db.users = fresh.users;
-              persistDb(false);
+              persistDb(false, false);
             }
 
             const user = AppState.db.users.find(
@@ -2549,7 +2714,7 @@
             });
 
             addAuditLog('LOGIN_SUCCESS', 'Autentikasi', `Administrator ${user.name} (${user.role}) berhasil login.`);
-            persistDb(false);
+            persistDb(false, false);
             showToast(`Selamat datang, ${user.name}!`, 'success');
             AppState.adminMode = true;
             AppState.adminView = 'overview';
@@ -2633,6 +2798,10 @@
             </div>
 
             <div class="p-4 border-t border-white/15 space-y-2">
+              <button type="button" onclick="pushStateToSupabase(true)" class="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-goldAccent hover:bg-goldBright text-xs font-bold text-slate-950 transition">
+                <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                <span>Sinkron Cloud Sekarang</span>
+              </button>
               <button type="button" onclick="openSqlDocsModal()" class="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-amber-200 transition">
                 <i data-lucide="database" class="w-4 h-4"></i>
                 <span>SQL Schema &amp; Backup DB</span>
@@ -2662,10 +2831,14 @@
               </div>
 
               <div class="flex items-center gap-2.5 shrink-0">
-                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldDeep text-xs font-semibold">
+                <span id="cloud-sync-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldDeep text-xs font-semibold">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>Sinkron Database Aktif</span>
+                  <span>Memeriksa Cloud...</span>
                 </span>
+                <button type="button" onclick="pushStateToSupabase(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs font-semibold transition" title="Kirim data terbaru ke Supabase">
+                  <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span class="hidden sm:inline">Push Cloud</span>
+                </button>
                 <button type="button" onclick="goToPublic('profile')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-creamBase hover:bg-emeraldSoft border border-slate-200 text-xs font-semibold text-emeraldDeep transition">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">Website Publik</span>
@@ -4179,7 +4352,7 @@
           });
           if (!ok) return;
           addAuditLog('LOGOUT', 'Autentikasi', 'Administrator keluar dari sesi dashboard.');
-          persistDb(false);
+          persistDb(false, false);
           clearSession();
           AppState.adminMode = false;
           showToast('Anda telah keluar dari sesi administrator.', 'info');
@@ -4723,147 +4896,36 @@
     }
 
     function openSqlDocsModal() {
-      const sqlSchemaText = `-- SKEMA DATABASE RELASIONAL SISTEM INFORMASI MASJID (PostgreSQL / MySQL)
-CREATE TABLE users (
-  id VARCHAR(36) PRIMARY KEY,
-  name VARCHAR(120) NOT NULL,
-  username VARCHAR(60) UNIQUE NOT NULL,
-  email VARCHAR(120) UNIQUE NOT NULL,
-  password_salt VARCHAR(128) NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,
-  role VARCHAR(20) NOT NULL CHECK (role IN ('Super Admin', 'Editor')),
-  is_active BOOLEAN NOT NULL DEFAULT TRUE,
-  last_login TIMESTAMP NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+      const sqlSchemaText = `-- SKEMA TABEL PENYIMPANAN CLOUD SUPABASE (mosque_app_state)
+CREATE TABLE IF NOT EXISTS public.mosque_app_state (
+  id TEXT PRIMARY KEY,
+  payload JSONB NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE mosque_profile (
-  id VARCHAR(36) PRIMARY KEY,
-  name VARCHAR(160) NOT NULL,
-  tagline VARCHAR(255),
-  arabic_calligraphy TEXT,
-  history TEXT,
-  vision TEXT,
-  mission_json JSON,
-  identity_json JSON,
-  finance_json JSON,
-  banner_image TEXT,
-  maps_embed_url TEXT,
-  maps_external_url TEXT,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.mosque_app_state TO anon, authenticated;
 
-CREATE TABLE mosque_facilities (
-  id VARCHAR(36) PRIMARY KEY,
-  profile_id VARCHAR(36) REFERENCES mosque_profile(id) ON DELETE CASCADE,
-  name VARCHAR(140) NOT NULL,
-  description TEXT,
-  icon VARCHAR(50),
-  is_available BOOLEAN DEFAULT TRUE,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+INSERT INTO public.mosque_app_state (id, payload)
+VALUES ('main_state', '{}'::jsonb)
+ON CONFLICT (id) DO NOTHING;
 
-CREATE TABLE mosque_organization (
-  id VARCHAR(36) PRIMARY KEY,
-  profile_id VARCHAR(36) REFERENCES mosque_profile(id) ON DELETE CASCADE,
-  name VARCHAR(140) NOT NULL,
-  position VARCHAR(140) NOT NULL,
-  division VARCHAR(120),
-  phone VARCHAR(40),
-  order_index INT DEFAULT 1,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+ALTER TABLE public.mosque_app_state ENABLE ROW LEVEL SECURITY;
 
-CREATE TABLE activity_categories (
-  id VARCHAR(36) PRIMARY KEY,
-  name VARCHAR(120) NOT NULL,
-  description TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+DROP POLICY IF EXISTS "Allow public read mosque_app_state" ON public.mosque_app_state;
+CREATE POLICY "Allow public read mosque_app_state" ON public.mosque_app_state FOR SELECT TO anon, authenticated USING (true);
 
-CREATE TABLE activities (
-  id VARCHAR(36) PRIMARY KEY,
-  category_id VARCHAR(36) REFERENCES activity_categories(id) ON DELETE RESTRICT,
-  title VARCHAR(200) NOT NULL,
-  date DATE NOT NULL,
-  start_time VARCHAR(10),
-  end_time VARCHAR(10),
-  location VARCHAR(180),
-  speaker VARCHAR(160),
-  image TEXT,
-  description TEXT,
-  status VARCHAR(30) NOT NULL DEFAULT 'akan datang',
-  publish_status VARCHAR(20) NOT NULL DEFAULT 'published',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+DROP POLICY IF EXISTS "Allow public insert mosque_app_state" ON public.mosque_app_state;
+CREATE POLICY "Allow public insert mosque_app_state" ON public.mosque_app_state FOR INSERT TO anon, authenticated WITH CHECK (true);
 
-CREATE TABLE documentation_albums (
-  id VARCHAR(36) PRIMARY KEY,
-  title VARCHAR(160) NOT NULL,
-  description TEXT,
-  cover_image TEXT,
-  year VARCHAR(10),
-  display_order INT DEFAULT 1,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE documentations (
-  id VARCHAR(36) PRIMARY KEY,
-  album_id VARCHAR(36) REFERENCES documentation_albums(id) ON DELETE SET NULL,
-  category_id VARCHAR(36) REFERENCES activity_categories(id) ON DELETE SET NULL,
-  type VARCHAR(20) NOT NULL CHECK (type IN ('photo', 'video')),
-  title VARCHAR(200) NOT NULL,
-  description TEXT,
-  date DATE,
-  media_url TEXT NOT NULL,
-  youtube_url TEXT,
-  display_order INT DEFAULT 1,
-  publish_status VARCHAR(20) NOT NULL DEFAULT 'published',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE website_settings (
-  id VARCHAR(36) PRIMARY KEY,
-  site_name VARCHAR(180) NOT NULL,
-  tagline VARCHAR(255),
-  logo_image TEXT,
-  favicon_image TEXT,
-  address TEXT,
-  contact_phone VARCHAR(50),
-  email VARCHAR(120),
-  instagram VARCHAR(120),
-  youtube_channel VARCHAR(150),
-  facebook_page VARCHAR(150),
-  google_maps_url TEXT,
-  footer_text TEXT,
-  seo_title VARCHAR(200),
-  seo_meta_description TEXT,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE audit_logs (
-  id VARCHAR(36) PRIMARY KEY,
-  user_id VARCHAR(36) REFERENCES users(id) ON DELETE SET NULL,
-  actor_name VARCHAR(140),
-  actor_role VARCHAR(40),
-  action VARCHAR(80) NOT NULL,
-  module VARCHAR(80) NOT NULL,
-  details TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);`;
+DROP POLICY IF EXISTS "Allow public update mosque_app_state" ON public.mosque_app_state;
+CREATE POLICY "Allow public update mosque_app_state" ON public.mosque_app_state FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);`;
 
       openModalWithHtml(`
         <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between border-b border-goldAccent/30">
           <div class="flex items-center gap-2.5">
             <i data-lucide="database" class="w-5 h-5 text-amber-300"></i>
-            <h3 class="font-bold text-base sm:text-lg">Arsitektur Database SQL, Backup &amp; Panduan Akun</h3>
+            <h3 class="font-bold text-base sm:text-lg">Status Cloud Supabase, Backup &amp; SQL</h3>
           </div>
           <button type="button" onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-white/10">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -4873,22 +4935,29 @@ CREATE TABLE audit_logs (
         <div class="p-6 space-y-6 max-h-[78vh] overflow-y-auto text-sm">
           <div class="bg-creamBase rounded-2xl p-4 border border-goldAccent/30 space-y-2">
             <div class="font-bold text-emeraldDeep flex items-center gap-2">
-              <i data-lucide="key-round" class="w-4 h-4 text-goldBright"></i>
-              <span>Panduan Akun Awal &amp; Role-Based Access Control (RBAC)</span>
+              <i data-lucide="cloud" class="w-4 h-4 text-goldBright"></i>
+              <span>Status Koneksi Supabase Saat Ini</span>
             </div>
             <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
-              Password disimpan menggunakan hash <strong>SHA-256 + salt unik per akun</strong>. Untuk keamanan produksi, ubah kredensial awal melalui menu <strong>Administrator &amp; RBAC</strong> atau gunakan variabel lingkungan saat menghubungkan ke backend PostgreSQL/MySQL/Supabase.
+              Konfigurasi URL &amp; Key: <strong>${isSupabaseConfigured() ? 'Terdeteksi (Siap)' : 'Belum diisi (masih placeholder)'}</strong><br/>
+              Status Terakhir: <strong>${escapeHtml(CloudSyncStatus.state)}</strong> ${CloudSyncStatus.lastError ? `— <span class="text-rose-600">${escapeHtml(CloudSyncStatus.lastError)}</span>` : ''}
             </p>
-            <ul class="text-xs text-slate-700 list-disc pl-5 space-y-1">
-              <li><strong>Super Admin</strong> (username: <code class="font-bold">superadmin</code>): Akses penuh ke seluruh modul, manajemen akun administrator, dan pengaturan keamanan.</li>
-              <li><strong>Editor</strong> (username: <code class="font-bold">editor</code>): Mengelola profil masjid, jadwal kegiatan, dan dokumentasi tanpa hak mengelola akun administrator.</li>
-            </ul>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" onclick="pushStateToSupabase(true)" class="px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Kirim Data ke Supabase</span>
+              </button>
+              <button type="button" onclick="pullStateFromSupabase(false)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emeraldSoft text-emeraldDeep border border-emerald-900/20 text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+                <span>Tarik Data dari Supabase</span>
+              </button>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
             <div>
               <div class="font-bold text-slate-900 text-sm">Backup &amp; Pemulihan Database (JSON Snapshot)</div>
-              <div class="text-xs text-slate-500">Ekspor seluruh tabel relasional ke file JSON atau reset ke data awal.</div>
+              <div class="text-xs text-slate-500">Ekspor seluruh data ke file JSON atau reset ke data awal.</div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="exportDatabaseJson()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs font-bold inline-flex items-center gap-1.5">
@@ -4904,7 +4973,7 @@ CREATE TABLE audit_logs (
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-emeraldDeep text-xs uppercase tracking-wider">10 Tabel Relasional (SQL DDL)</span>
+              <span class="font-bold text-emeraldDeep text-xs uppercase tracking-wider">SQL Setup Supabase (mosque_app_state)</span>
               <button type="button" id="copy-sql-btn" class="px-3 py-1 rounded-lg bg-creamCard hover:bg-emeraldSoft text-emeraldDeep text-xs font-semibold border border-slate-200">
                 Salin SQL
               </button>
@@ -4960,7 +5029,7 @@ CREATE TABLE audit_logs (
       });
       if (!ok) return;
       AppState.db = await createDefaultDatabase();
-      persistDb(false);
+      persistDb(false, true);
       closeDetailModal();
       showToast('Database telah direset ke kondisi awal.', 'success');
       renderApp();
@@ -4968,107 +5037,6 @@ CREATE TABLE audit_logs (
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
-  <script>
-  const SUPABASE_URL = 'https://lcnaymlmrtdahxdzklsf.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjbmF5bWxtcnRkYWh4ZHprbHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI3MDgsImV4cCI6MjExMjI4ODcwOH0.CgZgcaRr-LD7Z-E-SYjYgrSQ7kczj70ZQ2Otng1nKFA';
-  const SUPABASE_STATE_ID = 'main_state';
-
-  function isSupabaseConfigured() {
-    return (
-      typeof SUPABASE_URL === 'string' &&
-      typeof SUPABASE_ANON_KEY === 'string' &&
-      SUPABASE_URL.startsWith('https://') &&
-      SUPABASE_URL.includes('.supabase.co') &&
-      !SUPABASE_URL.includes('YOUR_PROJECT_REF') &&
-      SUPABASE_ANON_KEY.trim().length > 20 &&
-      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY')
-    );
-  }
-
-  async function pullStateFromSupabase() {
-    if (!isSupabaseConfigured()) return false;
-    try {
-      const url = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/mosque_app_state?id=eq.${encodeURIComponent(SUPABASE_STATE_ID)}&select=payload,updated_at`;
-      const res = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_ANON_KEY.trim(),
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY.trim()}`
-        }
-      });
-      if (!res.ok) {
-        console.warn('HTTP saat pullStateFromSupabase:', res.status);
-        return false;
-      }
-      const rows = await res.json();
-      if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-        const remote = rows[0].payload;
-        if (remote && typeof remote === 'object' && remote.mosque_profile) {
-          ensureProfileFinanceDefaults(remote);
-          AppState.db = remote;
-          safeSetItem(STORAGE_KEY, JSON.stringify(AppState.db), false);
-          applySeoSettings();
-          renderApp();
-          return true;
-        }
-      }
-    } catch (err) {
-      console.warn('Error pullStateFromSupabase:', err);
-    }
-    return false;
-  }
-
-  async function pushStateToSupabase() {
-    if (!isSupabaseConfigured() || !AppState.db) return false;
-    try {
-      const url = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/mosque_app_state?on_conflict=id`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY.trim(),
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY.trim()}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates,return=minimal'
-        },
-        body: JSON.stringify([
-          {
-            id: SUPABASE_STATE_ID,
-            payload: AppState.db,
-            updated_at: new Date().toISOString()
-          }
-        ])
-      });
-      if (!res.ok) {
-        console.warn('HTTP saat pushStateToSupabase:', res.status);
-        return false;
-      }
-      return true;
-    } catch (err) {
-      console.warn('Error pushStateToSupabase:', err);
-      return false;
-    }
-  }
-
-  const _basePersistDb = typeof persistDb === 'function' ? persistDb : null;
-  if (_basePersistDb) {
-    persistDb = function(updateTimestamp = true) {
-      _basePersistDb(updateTimestamp);
-      if (isSupabaseConfigured()) {
-        pushStateToSupabase().then((ok) => {
-          if (!ok) {
-            showToast('Tersimpan di browser; cek URL, ANON KEY, atau RLS Supabase.', 'warning');
-          }
-        });
-      }
-    };
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-      if (isSupabaseConfigured()) {
-        pullStateFromSupabase();
-      }
-    }, 300);
-  });
-</script>
 </body>
 </html>
+```
