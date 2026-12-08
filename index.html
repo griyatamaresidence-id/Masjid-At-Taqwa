@@ -1429,40 +1429,6 @@
             </div>
 
             <div class="lg:col-span-5 space-y-6">
-              <div class="islamic-pattern text-white rounded-2xl p-6 border border-goldAccent/45 shadow-soft space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-xs font-semibold">
-                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span>Transparansi Kas Masjid</span>
-                  </div>
-                  <span class="text-[11px] text-emerald-100/80">${escapeHtml(fin.lastUpdatedLabel || '')}</span>
-                </div>
-
-                <div>
-                  <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Saldo Keuangan Saat Ini</div>
-                  <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-snug">
-                    ${escapeHtml(fin.currentBalance || '[SALDO KEUANGAN SAAT INI]')}
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
-                  <div class="bg-white/10 rounded-xl p-3 border border-white/10">
-                    <div class="text-emerald-200">Kas Tunai</div>
-                    <div class="font-bold text-white mt-0.5">${escapeHtml(fin.cashBalance || '-')}</div>
-                  </div>
-                  <div class="bg-white/10 rounded-xl p-3 border border-white/10">
-                    <div class="text-emerald-200">Rekening Bank</div>
-                    <div class="font-bold text-amber-300 mt-0.5">${escapeHtml(fin.bankBalance || '-')}</div>
-                  </div>
-                </div>
-
-                ${fin.notes ? `
-                  <p class="text-xs text-emerald-100/85 leading-relaxed border-t border-white/15 pt-3">
-                    ${escapeHtml(fin.notes)}
-                  </p>
-                ` : ''}
-              </div>
-
               <div class="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-900/10 shadow-card">
                 <div class="flex items-center justify-between gap-2 mb-4">
                   <div>
@@ -1515,6 +1481,40 @@
                     Kapasitas: <strong>${escapeHtml(mp.identity.capacity || '-')}</strong>
                   </span>
                 </div>
+              </div>
+
+              <div class="islamic-pattern text-white rounded-2xl p-5 sm:p-6 border border-goldAccent/45 shadow-soft space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-[11px] font-semibold">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Transparansi Kas Masjid</span>
+                  </div>
+                  <span class="text-[11px] text-emerald-100/80">${escapeHtml(fin.lastUpdatedLabel || '')}</span>
+                </div>
+
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Saldo Keuangan Saat Ini</div>
+                  <div class="text-base sm:text-lg font-bold text-white mt-0.5 leading-snug">
+                    ${escapeHtml(fin.currentBalance || '[SALDO KEUANGAN SAAT INI]')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5 text-xs">
+                  <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                    <div class="text-emerald-200 text-[11px]">Saldo Kas Tunai</div>
+                    <div class="font-semibold text-white mt-0.5">${escapeHtml(fin.cashBalance || '-')}</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                    <div class="text-emerald-200 text-[11px]">Saldo Rekening Bank</div>
+                    <div class="font-semibold text-amber-300 mt-0.5">${escapeHtml(fin.bankBalance || '-')}</div>
+                  </div>
+                </div>
+
+                ${fin.notes ? `
+                  <p class="text-xs text-emerald-100/85 leading-relaxed border-t border-white/15 pt-2.5">
+                    ${escapeHtml(fin.notes)}
+                  </p>
+                ` : ''}
               </div>
             </div>
           </div>
@@ -1653,7 +1653,7 @@
               </div>
 
               <div class="pt-6 mt-6 border-t border-white/15 flex items-center justify-between text-xs text-emerald-200">
-                 </div>
+              </div>
             </div>
           </div>
         </section>
