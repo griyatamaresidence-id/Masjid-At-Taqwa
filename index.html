@@ -1156,28 +1156,7 @@
         { id: 'documentation', label: 'Dokumentasi', icon: 'images' }
       ];
 
-      return `
-        <div class="bg-emeraldDeep text-emerald-100 text-xs border-b border-goldAccent/25">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 truncate">
-              <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium truncate">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
-                ${escapeHtml(mp.identity.address)} • ${escapeHtml(mp.identity.cityRegency)}
-              </span>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <button type="button" onclick="openSqlDocsModal()" class="hover:text-amber-300 transition hidden sm:inline-flex items-center gap-1">
-                <i data-lucide="database" class="w-3.5 h-3.5"></i>
-                <span>Arsitektur &amp; SQL</span>
-              </button>
-              <span class="text-emerald-700 hidden sm:inline">|</span>
-              <button type="button" onclick="goToAdminLogin()" class="inline-flex items-center gap-1.5 font-semibold text-amber-300 hover:text-amber-200 transition">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                <span>Portal Admin (/admin/login)</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      
 
         <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-xs">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -4863,8 +4842,7 @@ CREATE TABLE audit_logs (
         <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between border-b border-goldAccent/30">
           <div class="flex items-center gap-2.5">
             <i data-lucide="database" class="w-5 h-5 text-amber-300"></i>
-            <h3 class="font-bold text-base sm:text-lg">Arsitektur Database SQL, Backup &amp; Panduan Akun</h3>
-          </div>
+            </div>
           <button type="button" onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-white/10">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
