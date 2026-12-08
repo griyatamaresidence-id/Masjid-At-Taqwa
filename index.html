@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[MASJID AT-TAQWA] — Portal Informasi &amp; Manajemen Masjid</title>
-  <meta name="description" content="Pusat informasi resmi [MASJID AT-TAQWA], jadwal kajian dan kegiatan, dokumentasi, serta sistem manajemen konten takmir masjid." />
+  <title>Masjid At-Taqwa Tawangargo — Portal Informasi &amp; Manajemen Masjid</title>
+  <meta name="description" content="Pusat informasi resmi Masjid Ar-Taqwa, Tawangargo - Karangploso, jadwal kajian dan kegiatan, dokumentasi, serta sistem manajemen konten takmir masjid." />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,15 +29,15 @@
             emeraldDeep: '#064E3B',
             emeraldMain: '#047857',
             emeraldSoft: '#ECFDF5',
-            creamBase: '#FAF8F3',
-            creamCard: '#F5F1E8',
+            creamBase: '#FAF8F5',
+            creamCard: '#F4EFE6',
             goldAccent: '#C59B27',
             goldBright: '#D97706',
           },
           boxShadow: {
-            soft: '0 8px 30px -6px rgba(6, 78, 59, 0.08)',
+            soft: '0 10px 30px -10px rgba(6, 78, 59, 0.14)',
             card: '0 4px 20px -4px rgba(15, 23, 42, 0.06)',
-            gold: '0 6px 20px -4px rgba(197, 155, 39, 0.25)',
+            gold: '0 8px 24px -6px rgba(197, 155, 39, 0.28)',
           }
         }
       }
@@ -45,204 +45,165 @@
   </script>
 
   <style>
-    /* Subtle Islamic Geometric Octagram / Rub el Hizb SVG Pattern */
     .islamic-pattern {
       background-color: #064E3B;
-      background-image: url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C59B27' stroke-opacity='0.14' stroke-width='1'%3E%3Crect x='22' y='22' width='44' height='44'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='14'/%3E%3Ccircle cx='44' cy='44' r='31' stroke-dasharray='3 3'/%3E%3Cpath d='M0 44 H22 M66 44 H88 M44 0 V22 M44 66 V88'/%3E%3C/g%3E%3C/svg%3E");
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(197, 155, 39, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 14px);
     }
 
-    .islamic-pattern-light {
-      background-color: #FAF8F3;
-      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='0.055' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='16'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F5F1E8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #047857;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeSlideUp 0.28s ease-out both;
+      animation: fadeUp 0.28s ease-out forwards;
     }
 
-    /* Masonry columns helper */
     .masonry-grid {
       column-count: 1;
-      column-gap: 1.25rem;
+      column-gap: 1.5rem;
     }
     @media (min-width: 640px) {
-      .masonry-grid {
-        column-count: 2;
-      }
+      .masonry-grid { column-count: 2; }
     }
     @media (min-width: 1024px) {
-      .masonry-grid {
-        column-count: 3;
-      }
+      .masonry-grid { column-count: 3; }
     }
     .masonry-item {
       break-inside: avoid;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
     }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F4EFE6; }
+    ::-webkit-scrollbar-thumb { background: #047857; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #064E3B; }
   </style>
 </head>
-
 <body class="bg-creamBase text-slate-800 font-sans antialiased selection:bg-emeraldMain selection:text-white min-h-screen flex flex-col">
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
-  <!-- Confirm Modal Backdrop -->
-  <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl max-w-md w-full border border-emerald-900/10 shadow-2xl overflow-hidden animate-fade-up">
       <div class="p-6">
         <div class="flex items-start gap-4">
           <div id="confirm-icon-wrap" class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-5 h-5"></i>
           </div>
-          <div class="flex-1 min-w-0">
+          <div class="flex-1">
             <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Konfirmasi Tindakan</h3>
-            <p id="confirm-message" class="mt-1.5 text-sm text-slate-600 leading-relaxed">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+            <p id="confirm-message" class="text-sm text-slate-600 mt-1 leading-relaxed">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
           </div>
         </div>
-      </div>
-      <div class="bg-creamBase px-6 py-4 flex items-center justify-end gap-3 border-t border-slate-200/70">
-        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition">
-          Batal
-        </button>
-        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
-          Ya, Lanjutkan
-        </button>
+        <div class="mt-6 flex items-center justify-end gap-3">
+          <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            Batal
+          </button>
+          <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
+            Ya, Lanjutkan
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Generic Detail / Lightbox / Schema Modal -->
-  <div id="detail-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
-    <div id="detail-modal-card" class="bg-white rounded-2xl max-w-4xl w-full border border-emerald-900/10 shadow-2xl overflow-hidden my-auto animate-fade-up">
-      <!-- Dynamic content injected here -->
-    </div>
+  <!-- Detail / Lightbox / SQL Modal Container -->
+  <div id="detail-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div id="detail-modal-card" class="bg-white rounded-2xl max-w-4xl w-full border border-emerald-900/10 shadow-2xl overflow-hidden my-auto animate-fade-up"></div>
   </div>
 
-  <!-- Main App Shell -->
+  <!-- Root App Container -->
   <div id="app-root" class="flex-1 flex flex-col"></div>
 
   <script>
-    /**
-     * =========================================================================
-     * SISTEM INFORMASI & CMS MASJID — RELATIONAL DATASTORE & APPLICATION ENGINE
-     * =========================================================================
-     * Menyimpan seluruh tabel relasional ke localStorage dengan dukungan:
-     * - Password hashing menggunakan Web Crypto API (PBKDF2 / SHA-256 + salt)
-     * - Session token autentikasi & Role-Based Access Control (Super Admin, Editor)
-     * - Sinkronisasi real-time antara Website Publik & Admin Dashboard
-     * - Ekspor / Impor JSON SQL Snapshot & Reset data awal
-     * - Kompresi gambar otomatis via HTML5 Canvas
-     */
+    const STORAGE_KEY = 'masjid_cms_rel_db_v1';
+    const SESSION_KEY = 'masjid_cms_admin_session_v1';
 
-    const STORAGE_KEY = 'masjid_cms_db_v1';
-    const SESSION_KEY = 'masjid_cms_session_v1';
-
-    // Safe Storage Helpers with automatic in-memory fallback when localStorage/sessionStorage throws
-    const MemoryStorageFallback = {
-      data: {}
+    const memoryFallbackStore = {
+      [STORAGE_KEY]: null,
+      [SESSION_KEY]: null
     };
     let isUsingMemoryStorage = false;
 
     function safeGetItem(key, preferSession = false) {
       try {
-        const primary = preferSession ? sessionStorage : localStorage;
-        const secondary = preferSession ? localStorage : sessionStorage;
-        const val = primary.getItem(key);
-        if (val !== null && val !== undefined) return val;
-        const secVal = secondary.getItem(key);
-        if (secVal !== null && secVal !== undefined) return secVal;
-      } catch (_err) {
+        if (preferSession && window.sessionStorage) {
+          const val = window.sessionStorage.getItem(key);
+          if (val !== null) return val;
+        }
+        if (window.localStorage) {
+          const val = window.localStorage.getItem(key);
+          if (val !== null) return val;
+        }
+      } catch (err) {
         isUsingMemoryStorage = true;
       }
-      return Object.prototype.hasOwnProperty.call(MemoryStorageFallback.data, key)
-        ? MemoryStorageFallback.data[key]
-        : null;
+      return memoryFallbackStore[key] || null;
     }
 
-    function safeSetItem(key, value, alsoSession = false) {
-      MemoryStorageFallback.data[key] = String(value);
+    function safeSetItem(key, value, preferSession = false) {
+      memoryFallbackStore[key] = value;
       try {
-        localStorage.setItem(key, String(value));
-        if (alsoSession) {
-          sessionStorage.setItem(key, String(value));
+        if (preferSession && window.sessionStorage) {
+          window.sessionStorage.setItem(key, value);
         }
-      } catch (_err) {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, value);
+        }
+      } catch (err) {
         isUsingMemoryStorage = true;
       }
     }
 
     function safeRemoveItem(key) {
-      delete MemoryStorageFallback.data[key];
+      memoryFallbackStore[key] = null;
       try {
-        localStorage.removeItem(key);
-      } catch (_err) {
-        isUsingMemoryStorage = true;
-      }
+        if (window.sessionStorage) window.sessionStorage.removeItem(key);
+      } catch (err) {}
       try {
-        sessionStorage.removeItem(key);
-      } catch (_err) {
-        isUsingMemoryStorage = true;
-      }
+        if (window.localStorage) window.localStorage.removeItem(key);
+      } catch (err) {}
     }
 
-    // Fallback SVG Data URLs (zero external broken image risk)
-    function makePlaceholderImage(label, bgHex = '#064E3B', accentHex = '#C59B27', subtext = 'Dokumentasi & Profil Masjid') {
-      const safeLabel = String(label || 'Masjid').slice(0, 48).replace(/[<>&"]/g, '');
-      const safeSub = String(subtext || '').slice(0, 56).replace(/[<>&"]/g, '');
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
-          <defs>
-            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${bgHex}"/>
-              <stop offset="100%" stop-color="#022C22"/>
-            </linearGradient>
-            <pattern id="p" width="64" height="64" patternUnits="userSpaceOnUse">
-              <path d="M32 4 L60 32 L32 60 L4 32 Z" fill="none" stroke="${accentHex}" stroke-opacity="0.16" stroke-width="1"/>
-              <circle cx="32" cy="32" r="10" fill="none" stroke="${accentHex}" stroke-opacity="0.14" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="960" height="540" fill="url(#g)"/>
-          <rect width="960" height="540" fill="url(#p)"/>
-          <rect x="36" y="36" width="888" height="468" rx="20" fill="none" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="1.5"/>
-          <circle cx="480" cy="185" r="44" fill="${accentHex}" fill-opacity="0.16" stroke="${accentHex}" stroke-opacity="0.5" stroke-width="1.5"/>
-          <path d="M458 192 Q480 156 502 192 Z" fill="${accentHex}" fill-opacity="0.85"/>
-          <rect x="462" y="192" width="36" height="16" rx="2" fill="#ECFDF5" fill-opacity="0.85"/>
-          <text x="480" y="275" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700">${safeLabel}</text>
-          <text x="480" y="314" text-anchor="middle" fill="#FDE68A" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="500">${safeSub}</text>
-          <text x="480" y="458" text-anchor="middle" fill="#A7F3D0" fill-opacity="0.7" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" letter-spacing="2">PUSAT INFORMASI &amp; SYIAR MASJID</text>
-        </svg>
-      `.trim();
+    function makePlaceholderImage(title, bgHex = '#064E3B', accentHex = '#C59B27', subtitle = 'Masjid Ar-Taqwa, Tawangargo - Karangploso') {
+      const safeTitle = String(title || 'Dokumentasi Masjid').replace(/[<>&"]/g, '');
+      const safeSub = String(subtitle || '').replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="#022C22"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <circle cx="400" cy="165" r="56" fill="none" stroke="${accentHex}" stroke-width="2.5" opacity="0.75"/>
+        <path d="M400 122 L428 165 L400 208 L372 165 Z" fill="${accentHex}" opacity="0.28"/>
+        <rect x="90" y="255" width="620" height="2" fill="${accentHex}" opacity="0.45"/>
+        <text x="400" y="302" font-family="sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">${safeTitle}</text>
+        <text x="400" y="340" font-family="sans-serif" font-size="16" fill="#FDE68A" text-anchor="middle">${safeSub}</text>
+      </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // Pure-JS deterministic SHA-256 fallback (used when crypto.subtle is unavailable in non-HTTPS/sandboxed iframe)
-    function pureJsSha256(ascii) {
+    function generateRandomSaltHex(bytesLen = 16) {
+      const arr = new Uint8Array(bytesLen);
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        window.crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < bytesLen; i++) {
+          arr[i] = Math.floor(Math.random() * 256);
+        }
+      }
+      return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function pureJsSha256Hex(asciiStr) {
       function rightRotate(value, amount) {
         return (value >>> amount) | (value << (32 - amount));
       }
@@ -254,10 +215,10 @@
       let result = '';
 
       const words = [];
-      const asciiBitLength = ascii[lengthProperty] * 8;
+      const asciiBitLength = asciiStr[lengthProperty] * 8;
 
-      let hash = (pureJsSha256.h = pureJsSha256.h || []);
-      const k = (pureJsSha256.k = pureJsSha256.k || []);
+      let hash = pureJsSha256Hex.h = pureJsSha256Hex.h || [];
+      const k = pureJsSha256Hex.k = pureJsSha256Hex.k || [];
       let primeCounter = k[lengthProperty];
 
       const isComposite = {};
@@ -271,18 +232,18 @@
         }
       }
 
-      ascii += '\x80';
-      while ((ascii[lengthProperty] % 64) - 56) ascii += '\x00';
-      for (i = 0; i < ascii[lengthProperty]; i++) {
-        j = ascii.charCodeAt(i);
-        if (j >> 8) return ''; // Non-ASCII guard
-        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      asciiStr += '\x80';
+      while (asciiStr[lengthProperty] % 64 - 56) asciiStr += '\x00';
+      for (i = 0; i < asciiStr[lengthProperty]; i++) {
+        j = asciiStr.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
       }
-      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
-      words[words[lengthProperty]] = asciiBitLength;
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
 
       for (j = 0; j < words[lengthProperty];) {
-        const w = words.slice(j, (j += 16));
+        const w = words.slice(j, j += 16);
         const oldHash = hash;
         hash = hash.slice(0, 8);
 
@@ -290,22 +251,19 @@
           const w15 = w[i - 15], w2 = w[i - 2];
 
           const a = hash[0], e = hash[4];
-          const temp1 =
-            hash[7] +
-            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-            ((e & hash[5]) ^ (~e & hash[6])) +
-            k[i] +
-            (w[i] =
-              i < 16
-                ? w[i]
-                : (w[i - 16] +
-                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                    w[i - 7] +
-                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-                  0);
-          const temp2 =
-            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0
+            );
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
 
           hash = [(temp1 + temp2) | 0].concat(hash);
           hash[4] = (hash[4] + temp1) | 0;
@@ -319,151 +277,117 @@
       for (i = 0; i < 8; i++) {
         for (j = 3; j + 1; j--) {
           const b = (hash[i] >> (j * 8)) & 255;
-          result += (b < 16 ? 0 : '') + b.toString(16);
+          result += ((b < 16) ? 0 : '') + b.toString(16);
         }
       }
       return result;
     }
 
-    function toUtf8BytesString(str) {
-      const bytes = new TextEncoder().encode(str);
-      let out = '';
-      for (let i = 0; i < bytes.length; i++) {
-        out += String.fromCharCode(bytes[i]);
-      }
-      return out;
-    }
+    async function hashPasswordWithSalt(password, existingSalt = null) {
+      const salt = existingSalt || generateRandomSaltHex(16);
+      const payload = `${salt}:${password}`;
 
-    function generateRandomSaltHex(byteLen = 16) {
-      try {
-        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
-          const randBytes = new Uint8Array(byteLen);
-          window.crypto.getRandomValues(randBytes);
-          return Array.from(randBytes).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-      } catch (_err) {
-        // Fallback below
-      }
-      let fallback = '';
-      for (let i = 0; i < byteLen; i++) {
-        const r = Math.floor(Math.random() * 256);
-        fallback += r.toString(16).padStart(2, '0');
-      }
-      return fallback;
-    }
-
-    // Rock-solid Password Hashing Utility (uses crypto.subtle when available, with pure-JS SHA-256 fallback)
-    async function hashPassword(password, saltHex = null) {
-      const pwdStr = String(password ?? '');
-      const salt = saltHex || generateRandomSaltHex(16);
-      const payload = `${salt}:${pwdStr}:masjid_cms_2026`;
-
-      try {
-        if (
-          window.crypto &&
-          window.crypto.subtle &&
-          typeof window.crypto.subtle.digest === 'function' &&
-          (window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-        ) {
-          const encoder = new TextEncoder();
-          const digestBuffer = await window.crypto.subtle.digest('SHA-256', encoder.encode(payload));
-          const hashHex = Array.from(new Uint8Array(digestBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+        try {
+          const enc = new TextEncoder();
+          const data = enc.encode(payload);
+          const digestBuffer = await window.crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(digestBuffer));
+          const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
           return { salt, hash: hashHex };
+        } catch (e) {
+          // Fallback to pure JS SHA-256
         }
-      } catch (_err) {
-        // Fall through to pure-JS SHA-256
       }
 
-      const jsHash = pureJsSha256(toUtf8BytesString(payload));
-      return { salt, hash: jsHash };
+      const utf8Bytes = new TextEncoder().encode(payload);
+      let binaryStr = '';
+      for (let i = 0; i < utf8Bytes.length; i++) {
+        binaryStr += String.fromCharCode(utf8Bytes[i]);
+      }
+      const fallbackHex = pureJsSha256Hex(binaryStr);
+      return { salt, hash: fallbackHex };
     }
 
-    async function hashPasswordWithSalt(password, saltHex = null) {
-      return hashPassword(password, saltHex);
+    async function verifyPassword(password, salt, expectedHash) {
+      if (!salt || !expectedHash) return false;
+      const computed = await hashPasswordWithSalt(password, salt);
+      return computed.hash === expectedHash;
     }
 
-    async function verifyPassword(password, saltHex, expectedHashHex) {
-      if (!saltHex || !expectedHashHex) return false;
-      const computed = await hashPassword(password, saltHex);
-      return computed.hash === expectedHashHex;
-    }
-
-    // Compress image file via Canvas so localStorage & media library remain fast
-    function compressImageFile(file, maxWidth = 1100, quality = 0.78) {
+    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
       return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith('image/')) {
-          reject(new Error('File harus berupa gambar (JPG, PNG, WEBP).'));
-          return;
+        if (!file) return reject(new Error('File tidak ditemukan'));
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+        if (!allowedTypes.includes(file.type)) {
+          return reject(new Error('Format gambar harus JPG, PNG, WEBP, atau GIF'));
         }
-        if (file.size > 8 * 1024 * 1024) {
-          reject(new Error('Ukuran file maksimal 8 MB sebelum kompresi.'));
-          return;
+        const maxRawBytes = 8 * 1024 * 1024;
+        if (file.size > maxRawBytes) {
+          return reject(new Error('Ukuran file maksimal 8 MB sebelum kompresi'));
         }
+
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            let { width, height } = img;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
+            let targetW = img.width;
+            let targetH = img.height;
+            if (targetW > maxWidth) {
+              targetH = Math.round((targetH * maxWidth) / targetW);
+              targetW = maxWidth;
             }
             const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = targetW;
+            canvas.height = targetH;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({
-              dataUrl,
-              width,
-              height,
-              approxKb: Math.round((dataUrl.length * 3) / 4 / 1024)
-            });
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            const approxKb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+            resolve({ dataUrl: compressedDataUrl, width: targetW, height: targetH, approxKb });
           };
-          img.onerror = () => reject(new Error('Gagal memproses gambar.'));
-          img.src = e.target.result;
+          img.onerror = () => reject(new Error('Gagal membaca dimensi gambar'));
+          img.src = ev.target.result;
         };
-        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onerror = () => reject(new Error('Gagal memuat file gambar'));
         reader.readAsDataURL(file);
       });
     }
 
-    // Default Relational Database Seed (using clear bracket placeholders as requested)
     async function createDefaultDatabase() {
       const now = new Date().toISOString();
-      const adminAuth = await hashPassword('AdminMasjid#2026');
-      const orAuth = await hashPassword('orMasjid#2026');
+      const superAdminCred = await hashPasswordWithSalt('AdminMasjid#2026');
+      const editorCred = await hashPasswordWithSalt('EditorMasjid#2026');
 
       return {
         meta: {
-          version: '1.0.0',
-          engine: 'Relational-LocalStorage-SQL-Compatible',
+          schemaVersion: '1.0.0',
+          engine: 'Relational-Client-DB',
           lastUpdated: now
         },
         users: [
           {
-            id: 'usr-1',
-            name: 'Administrator Utama Takmir',
+            id: 'usr-superadmin-1',
+            name: 'Super Administrator Masjid',
             username: 'superadmin',
             email: 'admin@masjid.id',
             role: 'Super Admin',
             isActive: true,
-            passwordSalt: adminAuth.salt,
-            passwordHash: adminAuth.hash,
+            passwordSalt: superAdminCred.salt,
+            passwordHash: superAdminCred.hash,
             lastLogin: null,
             createdAt: now,
             updatedAt: now
           },
           {
-            id: 'usr-2',
-            name: 'Tim Media & Dokumentasi',
-            username: 'or',
-            email: 'or@masjid.id',
-            role: 'or',
+            id: 'usr-editor-1',
+            name: 'Editor Konten & Dokumentasi',
+            username: 'editor',
+            email: 'editor@masjid.id',
+            role: 'Editor',
             isActive: true,
-            passwordSalt: orAuth.salt,
-            passwordHash: orAuth.hash,
+            passwordSalt: editorCred.salt,
+            passwordHash: editorCred.hash,
             lastLogin: null,
             createdAt: now,
             updatedAt: now
@@ -471,19 +395,19 @@
         ],
         mosque_profile: {
           id: 'mp-1',
-          name: '[NAMA MASJID]',
-          tagline: 'Memakmurkan Masjid, Menyatukan Umat, Menebar Rahmat',
+          name: 'Masjid Ar-Taqwa, Tawangargo - Karangploso',
+          tagline: 'Memakmurkan Masjid, Meneguhkan Ukhuwah & Pelayanan Umat',
           arabicCalligraphy: 'إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ',
-          history: '[NAMA MASJID] didirikan pada tahun [TAHUN BERDIRI] atas inisiatif tokoh masyarakat, ulama setempat, dan jamaah di [KOTA/KABUPATEN]. Berawal dari musala kecil untuk kegiatan salat berjamaah dan pembelajaran Al-Qur’an anak-anak, masjid ini terus berkembang menjadi pusat ibadah, pendidikan Islam, pemberdayaan ekonomi umat, serta kegiatan sosial kemasyarakatan yang terbuka dan ramah bagi seluruh lapisan jamaah.',
-          vision: 'Menjadi masjid percontohan yang makmur, terbuka, dan berdaya dalam membina keimanan, keilmuan, kepedulian sosial, serta ukhuwah islamiyah di [KOTA/KABUPATEN].',
+          history: 'Masjid Ar-Taqwa, Tawangargo - Karangploso hadir sebagai pusat ibadah, pembinaan keislaman, dan kegiatan sosial masyarakat sekitar. Sejak berdiri pada [TAHUN BERDIRI], masjid ini terus berkembang melalui swadaya jamaah, wakaf, serta dukungan tokoh masyarakat di [KOTA/KABUPATEN] agar menjadi ruang yang ramah bagi seluruh generasi.',
+          vision: 'Menjadi masjid pusat ibadah, pendidikan Al-Qur’an, dakwah yang menyejukkan, dan pemberdayaan sosial umat yang amanah serta berkelanjutan.',
           mission: [
-            'Menyelenggarakan ibadah salat berjamaah, kajian keislaman, dan pendidikan Al-Qur’an yang berkualitas dan berkesinambungan.',
-            'Mengembangkan pusat informasi, literasi, dan pembinaan generasi muda serta remaja masjid yang berakhlak karimah.',
-            'Menggerakkan program filantropi, ZISWAF, dan layanan sosial kemasyarakatan secara transparan dan amanah.',
-            'Menciptakan lingkungan masjid yang bersih, nyaman, inklusif, dan ramah keluarga serta musafir.'
+            'Menyelenggarakan ibadah salat berjamaah, Jumat, dan hari besar Islam dengan khidmat dan tertib.',
+            'Menghidupkan kajian rutin, majelis taklim, serta pendidikan Al-Qur’an untuk anak, remaja, dan dewasa.',
+            'Mengelola program sosial kemasyarakatan, kepedulian yatim-dhuafa, dan kebersihan lingkungan masjid.',
+            'Mewujudkan tata kelola kepengurusan takmir yang transparan, partisipatif, dan adaptif.'
           ],
           identity: {
-            mosqueName: '[NAMA MASJID]',
+            mosqueName: 'Masjid Ar-Taqwa, Tawangargo - Karangploso',
             address: '[ALAMAT MASJID]',
             cityRegency: '[KOTA/KABUPATEN]',
             yearFounded: '[TAHUN BERDIRI]',
@@ -494,7 +418,14 @@
             landArea: '[LUAS TANAH & BANGUNAN, mis. 1.850 m²]',
             capacity: '[KAPASITAS JAMAAH, mis. 1.200 Jamaah]'
           },
-          bannerImage: makePlaceholderImage('[NAMA MASJID]', '#064E3B', '#C59B27', '[ALAMAT MASJID] • [KOTA/KABUPATEN]'),
+          finance: {
+            currentBalance: '[SALDO KEUANGAN SAAT INI, mis. Rp 48.500.000]',
+            cashBalance: '[SALDO KAS TUNAI, mis. Rp 6.250.000]',
+            bankBalance: '[SALDO REKENING BANK, mis. Rp 42.250.000]',
+            lastUpdatedLabel: '[TANGGAL LAPORAN SALDO, mis. 8 Desember 2026]',
+            notes: 'Transparansi kas operasional, kegiatan dakwah, dan sosial kemasyarakatan Masjid Ar-Taqwa, Tawangargo - Karangploso.'
+          },
+          bannerImage: makePlaceholderImage('Masjid Ar-Taqwa, Tawangargo - Karangploso', '#064E3B', '#C59B27', '[ALAMAT MASJID] • [KOTA/KABUPATEN]'),
           mapsEmbedUrl: 'https://www.google.com/maps?q=-7.9666,112.6326&hl=id&z=15&output=embed',
           mapsExternalUrl: 'https://maps.google.com/?q=[ALAMAT MASJID], [KOTA/KABUPATEN]',
           updatedAt: now
@@ -607,10 +538,10 @@
             date: '2026-12-13',
             startTime: '04:45',
             endTime: '06:00',
-            location: 'Ruang Salat Utama [NAMA MASJID]',
+            location: 'Ruang Salat Utama Masjid Ar-Taqwa, Tawangargo - Karangploso',
             speaker: '[NAMA USTAZ / PEMATERI]',
-            image: makePlaceholderImage('Kajian Subuh Ahad', '#064E3B', '#C59B27', 'Kajian Rutin • [NAMA MASJID]'),
-            description: 'Kajian rutin ba’da Subuh di hari Ahad membahas tadabbur ayat pilihan Al-Qur’an serta penerapan akhlak nabawi dalam kehidupan keluarga dan masyarakat. Terbuka untuk umum dan disiarkan pula ringkasannya.',
+            image: makePlaceholderImage('Kajian Subuh Ahad', '#064E3B', '#C59B27', 'Kajian Rutin • Masjid Ar-Taqwa, Tawangargo - Karangploso'),
+            description: 'Kajian rutin ba’da Subuh di hari Ahad membahas tadabbur ayat pilihan Al-Qur’an serta penerapan akhlak nabawi dalam kehidupan keluarga dan masyarakat.',
             status: 'akan datang',
             publishStatus: 'published',
             createdAt: now,
@@ -623,10 +554,10 @@
             date: '2026-12-10',
             startTime: '15:30',
             endTime: '17:15',
-            location: 'Ruang Belajar TPA [NAMA MASJID]',
+            location: 'Ruang Belajar TPA Masjid Ar-Taqwa, Tawangargo - Karangploso',
             speaker: '[NAMA USTAZAH / PEMBINA TPA]',
             image: makePlaceholderImage('Pendidikan Al-Qur’an', '#047857', '#F59E0B', 'Bimbingan Tahsin & Tahfiz'),
-            description: 'Sesi pembelajaran makharijul huruf, tajwid praktis, dan hafalan juz pilihan bagi santri TPA dan remaja masjid dengan pendampingan pengajar berpengalaman.',
+            description: 'Sesi pembelajaran makharijul huruf, tajwid praktis, dan hafalan juz pilihan bagi santri TPA dan remaja masjid.',
             status: 'berlangsung',
             publishStatus: 'published',
             createdAt: now,
@@ -639,10 +570,10 @@
             date: '2026-12-20',
             startTime: '08:00',
             endTime: '11:30',
-            location: 'Aula & Selasar [NAMA MASJID]',
+            location: 'Aula & Selasar Masjid Ar-Taqwa, Tawangargo - Karangploso',
             speaker: 'Tim Sosial Takmir & Relawan Medis',
             image: makePlaceholderImage('Kegiatan Sosial Jamaah', '#064E3B', '#D97706', 'Peduli Umat • [KOTA/KABUPATEN]'),
-            description: 'Penyaluran paket kebutuhan pokok dan santunan pendidikan bagi anak yatim serta keluarga dhuafa di sekitar [ALAMAT MASJID], disertai cek kesehatan dasar gratis untuk jamaah.',
+            description: 'Penyaluran paket kebutuhan pokok dan santunan pendidikan bagi anak yatim serta keluarga dhuafa di sekitar [ALAMAT MASJID].',
             status: 'akan datang',
             publishStatus: 'published',
             createdAt: now,
@@ -655,7 +586,7 @@
             date: '2026-07-06',
             startTime: '19:30',
             endTime: '21:00',
-            location: 'Ruang Utama [NAMA MASJID]',
+            location: 'Ruang Utama Masjid Ar-Taqwa, Tawangargo - Karangploso',
             speaker: '[NAMA PENCERAMAH UTAMA]',
             image: makePlaceholderImage('Pengajian Akbar Jamaah', '#022C22', '#C59B27', 'Arsip Kegiatan Terlaksana'),
             description: 'Pengajian bulanan jamaah dengan tema muhasabah, penguatan ukhuwah, dan komitmen melayani masyarakat sekitar masjid.',
@@ -671,7 +602,7 @@
             date: '2027-02-15',
             startTime: '16:00',
             endTime: '17:30',
-            location: 'Sekretariat Takmir [NAMA MASJID]',
+            location: 'Sekretariat Takmir Masjid Ar-Taqwa, Tawangargo - Karangploso',
             speaker: 'Panitia Amaliah Ramadan',
             image: makePlaceholderImage('Draft Agenda Ramadan', '#064E3B', '#C59B27', 'Status Draft — Belum Dipublikasikan'),
             description: 'Rancangan awal koordinasi jadwal imam tarawih, penceramah kultum, serta pendataan donatur buka puasa bersama.',
@@ -685,7 +616,7 @@
           {
             id: 'alb-1',
             title: 'Kajian & Majelis Ilmu Jamaah',
-            description: 'Dokumentasi foto dan video kajian rutin, majelis taklim, serta halaqah ilmu di [NAMA MASJID].',
+            description: 'Dokumentasi foto dan video kajian rutin, majelis taklim, serta halaqah ilmu.',
             coverImage: makePlaceholderImage('Album Majelis Ilmu', '#064E3B', '#C59B27', 'Dokumentasi Kajian & Pengajian'),
             year: '2026',
             displayOrder: 1,
@@ -695,7 +626,7 @@
           {
             id: 'alb-2',
             title: 'Bakti Sosial & Pelayanan Umat',
-            description: 'Potret kegiatan santunan, kepedulian sosial, dan gotong royong jamaah bersama masyarakat.',
+            description: 'Potret kegiatan santunan, kepedulian sosial, dan gotong royong jamaah.',
             coverImage: makePlaceholderImage('Album Bakti Sosial', '#047857', '#D97706', 'Dokumentasi Sosial & Kepedulian'),
             year: '2026',
             displayOrder: 2,
@@ -720,7 +651,7 @@
             albumId: 'alb-1',
             categoryId: 'cat-1',
             title: 'Suasana Kajian Subuh Berjamaah di Ruang Utama',
-            description: 'Jamaah mengikuti kajian rutin pagi dengan khidmat dan tertib di [NAMA MASJID].',
+            description: 'Jamaah mengikuti kajian rutin pagi dengan khidmat dan tertib.',
             date: '2026-11-22',
             mediaUrl: makePlaceholderImage('Kajian Subuh Berjamaah', '#064E3B', '#C59B27', 'Foto • Kajian Rutin'),
             youtubeUrl: '',
@@ -792,7 +723,7 @@
         ],
         website_settings: {
           id: 'ws-1',
-          siteName: '[NAMA MASJID] — Portal Resmi Jamaah',
+          siteName: 'Masjid Ar-Taqwa, Tawangargo - Karangploso — Portal Resmi Jamaah',
           tagline: 'Pusat Ibadah, Dakwah, Pendidikan & Pelayanan Umat',
           logoImage: makePlaceholderImage('LOGO', '#064E3B', '#C59B27', 'Masjid'),
           faviconImage: makePlaceholderImage('M', '#064E3B', '#C59B27', ''),
@@ -803,9 +734,9 @@
           youtubeChannel: '[CHANNEL YOUTUBE MASJID]',
           facebookPage: '[HALAMAN FACEBOOK MASJID]',
           googleMapsUrl: 'https://maps.google.com/?q=[ALAMAT MASJID], [KOTA/KABUPATEN]',
-          footerText: 'Dikembangkan dengan amanah untuk memakmurkan [NAMA MASJID] di [KOTA/KABUPATEN]. Seluruh informasi jadwal dan dokumentasi dikelola oleh pengurus takmir.',
-          seoTitle: '[NAMA MASJID] — Informasi Kegiatan, Profil & Dokumentasi Masjid',
-          seoMetaDescription: 'Portal resmi informasi profil, jadwal kajian dan kegiatan, serta dokumentasi [NAMA MASJID] di [KOTA/KABUPATEN].',
+          footerText: 'Dikembangkan dengan amanah untuk memakmurkan Masjid Ar-Taqwa, Tawangargo - Karangploso di [KOTA/KABUPATEN]. Seluruh informasi jadwal dan dokumentasi dikelola oleh pengurus takmir.',
+          seoTitle: 'Masjid Ar-Taqwa, Tawangargo - Karangploso — Informasi Kegiatan, Profil & Dokumentasi Masjid',
+          seoMetaDescription: 'Portal resmi informasi profil, jadwal kajian dan kegiatan, serta dokumentasi Masjid Ar-Taqwa, Tawangargo - Karangploso.',
           updatedAt: now
         },
         audit_logs: [
@@ -822,33 +753,26 @@
       };
     }
 
-    // Application State Manager
     const AppState = {
       db: null,
       session: null,
-      // Public route: 'profile' | 'schedules' | 'documentation'
       publicView: 'profile',
-      // Admin route: 'login' | 'dashboard'
       adminMode: false,
-      // Admin sub-view: 'overview' | 'profile' | 'schedules' | 'documentation' | 'categories' | 'settings' | 'users'
       adminView: 'overview',
       adminSidebarOpen: false,
 
-      // Filter states for Public Schedules
-      scheduleViewMode: 'list', // 'list' | 'calendar'
+      scheduleViewMode: 'list',
       scheduleSearch: '',
       scheduleCategory: 'all',
       scheduleMonthYear: 'all',
-      scheduleArchiveMode: 'all', // 'all' | 'upcoming' | 'archive'
+      scheduleArchiveMode: 'all',
 
-      // Filter states for Public Documentation
-      docTypeFilter: 'all', // 'all' | 'photo' | 'video'
+      docTypeFilter: 'all',
       docCategoryFilter: 'all',
       docYearFilter: 'all',
       docAlbumFilter: 'all',
-      docLayoutMode: 'grid', // 'grid' | 'masonry'
+      docLayoutMode: 'grid',
 
-      // Filter & pagination states for Admin Schedules
       adminScheduleSearch: '',
       adminScheduleCategory: 'all',
       adminScheduleStatus: 'all',
@@ -856,20 +780,30 @@
       adminSchedulePage: 1,
       adminSchedulePageSize: 6,
 
-      // Admin Profile Preview toggle
-      adminProfilePreview: false,
+      adminProfilePreview: true,
 
-      // ing IDs for Admin forms
-      ingScheduleId: null,
-      ingDocId: null,
-      ingOrgId: null,
-      ingAlbumId: null,
-      ingCategoryId: null,
-      ingUserId: null,
+      editingScheduleId: null,
+      editingDocId: null,
+      editingOrgId: null,
+      editingAlbumId: null,
+      editingCategoryId: null,
+      editingUserId: null,
 
-      // Calendar cursor (YYYY-MM)
       calendarCursor: '2026-12'
     };
+
+    function ensureProfileFinanceDefaults(dbObj) {
+      if (!dbObj || !dbObj.mosque_profile) return;
+      if (!dbObj.mosque_profile.finance) {
+        dbObj.mosque_profile.finance = {
+          currentBalance: '[SALDO KEUANGAN SAAT INI, mis. Rp 48.500.000]',
+          cashBalance: '[SALDO KAS TUNAI, mis. Rp 6.250.000]',
+          bankBalance: '[SALDO REKENING BANK, mis. Rp 42.250.000]',
+          lastUpdatedLabel: '[TANGGAL LAPORAN SALDO, mis. 8 Desember 2026]',
+          notes: `Transparansi kas operasional, kegiatan dakwah, dan sosial kemasyarakatan ${dbObj.mosque_profile.name || 'Masjid Ar-Taqwa, Tawangargo - Karangploso'}.`
+        };
+      }
+    }
 
     async function initApp() {
       try {
@@ -880,6 +814,7 @@
             const freshSeed = await createDefaultDatabase();
             parsedDb.users = freshSeed.users;
           }
+          ensureProfileFinanceDefaults(parsedDb);
           AppState.db = parsedDb;
           persistDb(false);
         } else {
@@ -911,7 +846,6 @@
         showToast('Database diinisialisasi ulang dengan data awal.', 'warning');
       }
 
-      // Sync document title & meta description from settings
       applySeoSettings();
       renderApp();
     }
@@ -942,7 +876,7 @@
     function applySeoSettings() {
       const ws = AppState.db?.website_settings;
       if (!ws) return;
-      document.title = ws.seoTitle || ws.siteName || '[NAMA MASJID]';
+      document.title = ws.seoTitle || ws.siteName || 'Masjid Ar-Taqwa, Tawangargo - Karangploso';
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc && ws.seoMetaDescription) {
         metaDesc.setAttribute('content', ws.seoMetaDescription);
@@ -967,7 +901,6 @@
       }
     }
 
-    // Toast Notification Helper (never uses alert())
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
@@ -1000,7 +933,6 @@
       }, 3600);
     }
 
-    // Confirmation Dialog Helper (never uses confirm())
     function openConfirmDialog({ title = 'Konfirmasi', message = 'Lanjutkan tindakan ini?', confirmText = 'Ya, Hapus', danger = true }) {
       return new Promise((resolve) => {
         const modal = document.getElementById('confirm-modal');
@@ -1059,12 +991,10 @@
       card.innerHTML = '';
     }
 
-    // Close detail modal on backdrop click
     document.getElementById('detail-modal').addEventListener('click', (e) => {
       if (e.target.id === 'detail-modal') closeDetailModal();
     });
 
-    // Escape key closes detail modal
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const modal = document.getElementById('detail-modal');
@@ -1074,7 +1004,6 @@
       }
     });
 
-    // Formatting & Security Helpers
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -1167,7 +1096,6 @@
       return true;
     }
 
-    // Navigation Helpers
     function goToPublic(view = 'profile') {
       AppState.adminMode = false;
       AppState.publicView = view;
@@ -1195,9 +1123,6 @@
       renderApp();
     }
 
-    // =========================================================================
-    // MAIN RENDER ROUTER
-    // =========================================================================
     function renderApp() {
       const root = document.getElementById('app-root');
       if (!AppState.db) return;
@@ -1221,9 +1146,6 @@
       }
     }
 
-    // =========================================================================
-    // PUBLIC WEBSITE LAYOUT & VIEWS
-    // =========================================================================
     function renderPublicLayout() {
       const ws = AppState.db.website_settings;
       const mp = AppState.db.mosque_profile;
@@ -1234,7 +1156,6 @@
       ];
 
       return `
-        <!-- Top Utility Bar -->
         <div class="bg-emeraldDeep text-emerald-100 text-xs border-b border-goldAccent/25">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3 truncate">
@@ -1257,11 +1178,9 @@
           </div>
         </div>
 
-        <!-- Sticky Public Navbar -->
         <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-xs">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-18 gap-4">
-              <!-- Brand Identity -->
               <button type="button" onclick="goToPublic('profile')" class="flex items-center gap-3 text-left group min-w-0">
                 <img src="${escapeHtml(ws.logoImage || mp.bannerImage)}" alt="Logo ${escapeHtml(mp.name)}" onerror="this.src='${makePlaceholderImage('LOGO', '#064E3B', '#C59B27', '')}'" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border border-goldAccent/40 shadow-xs shrink-0" />
                 <div class="min-w-0">
@@ -1274,7 +1193,6 @@
                 </div>
               </button>
 
-              <!-- Desktop Navigation -->
               <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigasi Utama">
                 ${navItems.map(item => {
                   const active = AppState.publicView === item.id;
@@ -1291,7 +1209,6 @@
                 }).join('')}
               </nav>
 
-              <!-- Right Action & Mobile Menu Button -->
               <div class="flex items-center gap-2">
                 <button type="button" onclick="goToAdminDashboard()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-800/20 bg-creamBase text-emeraldDeep hover:bg-emeraldSoft transition">
                   <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-emeraldMain"></i>
@@ -1303,7 +1220,6 @@
               </div>
             </div>
 
-            <!-- Mobile Navigation Drawer / Dropdown -->
             <div id="mobile-public-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 space-y-1.5">
               ${navItems.map(item => {
                 const active = AppState.publicView === item.id;
@@ -1328,16 +1244,13 @@
           </div>
         </header>
 
-        <!-- Main Public Content -->
         <main class="flex-1">
           ${renderActivePublicView()}
         </main>
 
-        <!-- Public Footer -->
         <footer class="islamic-pattern text-emerald-50 border-t-4 border-goldAccent mt-16">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <!-- Brand & Summary -->
               <div class="lg:col-span-2 space-y-3">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs font-medium">
                   <i data-lucide="moon-star" class="w-3.5 h-3.5"></i>
@@ -1348,7 +1261,6 @@
                 <p class="font-arabic text-xl text-amber-300 pt-1">${escapeHtml(mp.arabicCalligraphy)}</p>
               </div>
 
-              <!-- Quick Links -->
               <div class="space-y-2.5">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Navigasi Halaman</h4>
                 <ul class="space-y-2 text-sm text-emerald-100/90">
@@ -1359,7 +1271,6 @@
                 </ul>
               </div>
 
-              <!-- Contact Info -->
               <div class="space-y-2.5">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Kontak &amp; Lokasi</h4>
                 <div class="space-y-2 text-sm text-emerald-100/90">
@@ -1404,19 +1315,16 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // PUBLIC 1: PROFIL MASJID
-    // -------------------------------------------------------------------------
     function renderPublicProfileView() {
       const mp = AppState.db.mosque_profile;
       const ws = AppState.db.website_settings;
+      const fin = mp.finance || {};
       const facilities = AppState.db.mosque_facilities;
       const orgs = [...AppState.db.mosque_organization].sort((a, b) => (a.orderIndex || 99) - (b.orderIndex || 99));
       const publishedSchedulesCount = AppState.db.activities.filter(a => a.publishStatus === 'published').length;
       const publishedDocsCount = AppState.db.documentations.filter(d => d.publishStatus === 'published').length;
 
       return `
-        <!-- Hero Section -->
         <section class="relative islamic-pattern text-white overflow-hidden">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -1449,7 +1357,6 @@
                   </button>
                 </div>
 
-                <!-- Quick Summary Strip -->
                 <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
                   <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-3">
                     <div class="text-lg sm:text-xl font-extrabold text-amber-300">${escapeHtml(mp.identity.yearFounded)}</div>
@@ -1466,7 +1373,6 @@
                 </div>
               </div>
 
-              <!-- Hero Banner Image -->
               <div class="lg:col-span-5">
                 <div class="relative rounded-2xl overflow-hidden border-2 border-goldAccent/45 shadow-2xl bg-emerald-950">
                   <img src="${escapeHtml(mp.bannerImage)}" alt="Foto ${escapeHtml(mp.name)}" onerror="this.src='${makePlaceholderImage(mp.name, '#064E3B', '#C59B27', '')}'" class="w-full h-64 sm:h-80 lg:h-96 object-cover" />
@@ -1484,10 +1390,8 @@
           </div>
         </section>
 
-        <!-- Sejarah, Visi & Misi + Identitas Masjid -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Sejarah & Visi Misi -->
             <div class="lg:col-span-7 space-y-6">
               <div class="bg-white rounded-2xl p-6 sm:p-8 border border-emerald-900/10 shadow-card">
                 <div class="flex items-center gap-2.5 text-emeraldMain font-bold text-xs uppercase tracking-wider mb-2">
@@ -1524,8 +1428,41 @@
               </div>
             </div>
 
-            <!-- Identitas Masjid & Kontak -->
             <div class="lg:col-span-5 space-y-6">
+              <div class="islamic-pattern text-white rounded-2xl p-6 border border-goldAccent/45 shadow-soft space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-xs font-semibold">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Transparansi Kas Masjid</span>
+                  </div>
+                  <span class="text-[11px] text-emerald-100/80">${escapeHtml(fin.lastUpdatedLabel || '')}</span>
+                </div>
+
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Saldo Keuangan Saat Ini</div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-snug">
+                    ${escapeHtml(fin.currentBalance || '[SALDO KEUANGAN SAAT INI]')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                  <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                    <div class="text-emerald-200">Kas Tunai</div>
+                    <div class="font-bold text-white mt-0.5">${escapeHtml(fin.cashBalance || '-')}</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                    <div class="text-emerald-200">Rekening Bank</div>
+                    <div class="font-bold text-amber-300 mt-0.5">${escapeHtml(fin.bankBalance || '-')}</div>
+                  </div>
+                </div>
+
+                ${fin.notes ? `
+                  <p class="text-xs text-emerald-100/85 leading-relaxed border-t border-white/15 pt-3">
+                    ${escapeHtml(fin.notes)}
+                  </p>
+                ` : ''}
+              </div>
+
               <div class="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-900/10 shadow-card">
                 <div class="flex items-center justify-between gap-2 mb-4">
                   <div>
@@ -1582,7 +1519,6 @@
             </div>
           </div>
 
-          <!-- Fasilitas Masjid -->
           <div class="space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
@@ -1618,7 +1554,6 @@
             `}
           </div>
 
-          <!-- Struktur Organisasi & Pengurus Takmir -->
           <div class="space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
@@ -1658,7 +1593,6 @@
             `}
           </div>
 
-          <!-- Lokasi & Google Maps + Informasi Kontak -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card flex flex-col justify-between">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -1719,18 +1653,13 @@
               </div>
 
               <div class="pt-6 mt-6 border-t border-white/15 flex items-center justify-between text-xs text-emerald-200">
-               
-
-              </div>
+                 </div>
             </div>
           </div>
         </section>
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // PUBLIC 2: JADWAL KEGIATAN MASJID (List + Calendar + Filters + Archive)
-    // -------------------------------------------------------------------------
     function getFilteredPublicSchedules() {
       const published = AppState.db.activities.filter(a => a.publishStatus === 'published');
       const todayStr = new Date().toISOString().slice(0, 10);
@@ -1765,12 +1694,9 @@
       const filtered = getFilteredPublicSchedules();
       const categories = AppState.db.activity_categories;
       const todayStr = new Date().toISOString().slice(0, 10);
-
-      // Unique YYYY-MM options from published schedules
       const monthOptions = Array.from(new Set(allPublished.map(a => (a.date || '').slice(0, 7)).filter(Boolean))).sort().reverse();
 
       return `
-        <!-- Header Banner -->
         <section class="islamic-pattern text-white py-10 sm:py-12 border-b border-goldAccent/30">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-2">
@@ -1784,7 +1710,6 @@
               </p>
             </div>
 
-            <!-- View Mode Toggle -->
             <div class="inline-flex bg-emerald-950/70 p-1 rounded-xl border border-white/15 self-start md:self-auto">
               <button type="button" data-sched-view="list" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
                 AppState.scheduleViewMode === 'list' ? 'bg-goldAccent text-slate-950 shadow-xs' : 'text-emerald-100 hover:text-white'
@@ -1802,17 +1727,14 @@
           </div>
         </section>
 
-        <!-- Filter & Search Bar -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-900/10 shadow-card">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
-              <!-- Search -->
               <div class="lg:col-span-4 relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input id="pub-sched-search" type="text" value="${escapeHtml(AppState.scheduleSearch)}" placeholder="Cari kegiatan, ustaz, atau lokasi..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-creamBase border border-slate-200 focus:border-emeraldMain focus:bg-white focus:outline-none text-sm" />
               </div>
 
-              <!-- Category Filter -->
               <div class="lg:col-span-3">
                 <select id="pub-sched-category" class="w-full px-3.5 py-2.5 rounded-xl bg-creamBase border border-slate-200 focus:border-emeraldMain focus:bg-white focus:outline-none text-sm font-medium text-slate-700">
                   <option value="all">Semua Kategori (${categories.length})</option>
@@ -1822,7 +1744,6 @@
                 </select>
               </div>
 
-              <!-- Month/Year Filter -->
               <div class="lg:col-span-2">
                 <select id="pub-sched-month" class="w-full px-3.5 py-2.5 rounded-xl bg-creamBase border border-slate-200 focus:border-emeraldMain focus:bg-white focus:outline-none text-sm font-medium text-slate-700">
                   <option value="all">Semua Bulan</option>
@@ -1832,7 +1753,6 @@
                 </select>
               </div>
 
-              <!-- Upcoming vs Archive Filter -->
               <div class="lg:col-span-3">
                 <select id="pub-sched-archive" class="w-full px-3.5 py-2.5 rounded-xl bg-creamBase border border-slate-200 focus:border-emeraldMain focus:bg-white focus:outline-none text-sm font-medium text-slate-700">
                   <option value="all" ${AppState.scheduleArchiveMode === 'all' ? 'selected' : ''}>Semua Jadwal &amp; Arsip</option>
@@ -1854,7 +1774,6 @@
           </div>
         </section>
 
-        <!-- Content: List or Calendar -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           ${AppState.scheduleViewMode === 'calendar'
             ? renderPublicScheduleCalendar(filtered, todayStr)
@@ -1949,7 +1868,7 @@
 
       const firstDay = new Date(year, monthIndex, 1);
       const lastDay = new Date(year, monthIndex + 1, 0);
-      const startWeekday = firstDay.getDay(); // 0 = Sun
+      const startWeekday = firstDay.getDay();
       const daysInMonth = lastDay.getDate();
 
       const monthLabel = firstDay.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
@@ -2080,9 +1999,6 @@
       `, 'max-w-3xl');
     }
 
-    // -------------------------------------------------------------------------
-    // PUBLIC 3: DOKUMENTASI KEGIATAN (Photos, Videos, Albums, Lightbox)
-    // -------------------------------------------------------------------------
     function getFilteredPublicDocs() {
       const published = AppState.db.documentations.filter(d => d.publishStatus === 'published');
       return published.filter(doc => {
@@ -2105,7 +2021,6 @@
       const years = Array.from(new Set(allPublished.map(d => (d.date || '').slice(0, 4)).filter(Boolean))).sort().reverse();
 
       return `
-        <!-- Header -->
         <section class="islamic-pattern text-white py-10 sm:py-12 border-b border-goldAccent/30">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-2">
@@ -2119,7 +2034,6 @@
               </p>
             </div>
 
-            <!-- Layout Switcher -->
             <div class="inline-flex bg-emerald-950/70 p-1 rounded-xl border border-white/15 self-start md:self-auto">
               <button type="button" data-doc-layout="grid" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
                 AppState.docLayoutMode === 'grid' ? 'bg-goldAccent text-slate-950' : 'text-emerald-100 hover:text-white'
@@ -2138,7 +2052,6 @@
         </section>
 
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-          <!-- Album Highlight Strip -->
           ${albums.length > 0 ? `
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -2168,7 +2081,6 @@
             </div>
           ` : ''}
 
-          <!-- Filter Bar -->
           <div class="bg-white rounded-2xl p-4 border border-emerald-900/10 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <select id="pub-doc-type" class="px-3.5 py-2.5 rounded-xl bg-creamBase border border-slate-200 text-sm font-medium text-slate-700">
               <option value="all" ${AppState.docTypeFilter === 'all' ? 'selected' : ''}>Semua Media (Foto &amp; Video)</option>
@@ -2195,7 +2107,6 @@
             </button>
           </div>
 
-          <!-- Gallery Items -->
           ${filteredDocs.length === 0 ? `
             <div class="bg-white rounded-2xl p-12 text-center border border-emerald-900/10">
               <div class="w-14 h-14 rounded-2xl bg-creamCard text-emeraldDeep flex items-center justify-center mx-auto mb-3">
@@ -2214,7 +2125,7 @@
 
     function renderDocCard(doc, index, isMasonry) {
       const isVideo = doc.type === 'video';
-      const tallClass = isMasonry && index % 3 === 1 ? 'h-72' : (isMasonry ? 'h-52' : 'h-52');
+      const tallClass = isMasonry && index % 3 === 1 ? 'h-72' : 'h-52';
 
       return `
         <div class="${isMasonry ? 'masonry-item' : ''} bg-white rounded-2xl border border-emerald-900/10 shadow-card hover:shadow-soft transition overflow-hidden group">
@@ -2276,12 +2187,6 @@
             </iframe>
           </div>
         `;
-      } else if (doc.type === 'video' && doc.mediaUrl && doc.mediaUrl.startsWith('data:video/')) {
-        mediaStageHtml = `
-          <div class="aspect-video w-full bg-black flex items-center justify-center">
-            <video src="${escapeHtml(doc.mediaUrl)}" controls class="w-full h-full"></video>
-          </div>
-        `;
       } else {
         mediaStageHtml = `
           <div class="bg-slate-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
@@ -2328,7 +2233,6 @@
       `, 'max-w-4xl');
     }
 
-    // Bind Public Events
     function bindPublicEvents() {
       const mobileBtn = document.getElementById('mobile-public-menu-btn');
       const mobileMenu = document.getElementById('mobile-public-menu');
@@ -2344,7 +2248,6 @@
         });
       });
 
-      // Schedule View & Filters
       document.querySelectorAll('[data-sched-view]').forEach(btn => {
         btn.addEventListener('click', () => {
           AppState.scheduleViewMode = btn.getAttribute('data-sched-view');
@@ -2357,7 +2260,6 @@
         schedSearch.addEventListener('input', (e) => {
           AppState.scheduleSearch = e.target.value;
           renderApp();
-          // Restore focus at end of input
           const el = document.getElementById('pub-sched-search');
           if (el) {
             el.focus();
@@ -2368,28 +2270,13 @@
       }
 
       const schedCat = document.getElementById('pub-sched-category');
-      if (schedCat) {
-        schedCat.addEventListener('change', (e) => {
-          AppState.scheduleCategory = e.target.value;
-          renderApp();
-        });
-      }
+      if (schedCat) schedCat.addEventListener('change', (e) => { AppState.scheduleCategory = e.target.value; renderApp(); });
 
       const schedMonth = document.getElementById('pub-sched-month');
-      if (schedMonth) {
-        schedMonth.addEventListener('change', (e) => {
-          AppState.scheduleMonthYear = e.target.value;
-          renderApp();
-        });
-      }
+      if (schedMonth) schedMonth.addEventListener('change', (e) => { AppState.scheduleMonthYear = e.target.value; renderApp(); });
 
       const schedArchive = document.getElementById('pub-sched-archive');
-      if (schedArchive) {
-        schedArchive.addEventListener('change', (e) => {
-          AppState.scheduleArchiveMode = e.target.value;
-          renderApp();
-        });
-      }
+      if (schedArchive) schedArchive.addEventListener('change', (e) => { AppState.scheduleArchiveMode = e.target.value; renderApp(); });
 
       const schedReset = document.getElementById('pub-sched-reset');
       if (schedReset) {
@@ -2402,7 +2289,6 @@
         });
       }
 
-      // Calendar controls
       const calPrev = document.getElementById('cal-prev-btn');
       const calNext = document.getElementById('cal-next-btn');
       const calNow = document.getElementById('cal-now-btn');
@@ -2419,7 +2305,6 @@
         renderApp();
       });
 
-      // Documentation Filters & Layout
       document.querySelectorAll('[data-doc-layout]').forEach(btn => {
         btn.addEventListener('click', () => {
           AppState.docLayoutMode = btn.getAttribute('data-doc-layout');
@@ -2448,14 +2333,10 @@
       }
     }
 
-    // =========================================================================
-    // ADMIN LOGIN VIEW (/admin/login)
-    // =========================================================================
     function renderAdminLoginView() {
       const mp = AppState.db.mosque_profile;
       return `
         <div class="min-h-screen islamic-pattern flex flex-col justify-between p-4 sm:p-6">
-          <!-- Top Bar -->
           <div class="max-w-6xl w-full mx-auto flex items-center justify-between text-white">
             <button type="button" onclick="goToPublic('profile')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold transition">
               <i data-lucide="arrow-left" class="w-4 h-4 text-amber-300"></i>
@@ -2467,7 +2348,6 @@
             </button>
           </div>
 
-          <!-- Login Card -->
           <div class="max-w-md w-full mx-auto my-8 bg-white rounded-3xl shadow-2xl border border-goldAccent/30 overflow-hidden animate-fade-up">
             <div class="bg-emeraldDeep text-white px-7 py-6 border-b-2 border-goldAccent">
               <div class="flex items-center gap-3">
@@ -2568,9 +2448,9 @@
           try {
             const fresh = await createDefaultDatabase();
             AppState.db.users = fresh.users;
-            addAuditLog('RESEED_USERS', 'Autentikasi', 'Memulihkan akun administrator awal (superadmin & or).');
+            addAuditLog('RESEED_USERS', 'Autentikasi', 'Memulihkan akun administrator awal (superadmin & editor).');
             persistDb();
-            showToast('Akun awal (admin@masjid.id / superadmin & or) telah dipulihkan.', 'success');
+            showToast('Akun awal (admin@masjid.id / superadmin & editor) telah dipulihkan.', 'success');
             const errBox = document.getElementById('login-error-box');
             if (errBox) errBox.classList.add('hidden');
           } catch (err) {
@@ -2680,9 +2560,6 @@
       }
     }
 
-    // =========================================================================
-    // ADMIN DASHBOARD SHELL (/admin/dashboard)
-    // =========================================================================
     function renderAdminDashboardShell() {
       const mp = AppState.db.mosque_profile;
       const sess = AppState.session;
@@ -2701,15 +2578,12 @@
 
       return `
         <div class="min-h-screen flex bg-creamBase text-slate-800">
-          <!-- Mobile Sidebar Overlay -->
           <div id="admin-sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-950/55 lg:hidden ${AppState.adminSidebarOpen ? 'block' : 'hidden'}"></div>
 
-          <!-- Left Sidebar -->
           <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 islamic-pattern text-white flex flex-col justify-between transition-transform duration-200 border-r border-goldAccent/25 shrink-0 ${
             AppState.adminSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }">
             <div>
-              <!-- Sidebar Brand -->
               <div class="h-16 px-5 flex items-center justify-between border-b border-white/15">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-9 h-9 rounded-xl bg-goldAccent text-slate-950 font-extrabold flex items-center justify-center shrink-0">
@@ -2725,7 +2599,6 @@
                 </button>
               </div>
 
-              <!-- Logged In Admin Card -->
               <div class="m-4 p-3.5 rounded-2xl bg-white/10 border border-white/15">
                 <div class="text-xs text-emerald-200">Masuk sebagai:</div>
                 <div class="font-bold text-sm text-white truncate mt-0.5">${escapeHtml(sess.name)}</div>
@@ -2739,7 +2612,6 @@
                 </div>
               </div>
 
-              <!-- Navigation Links -->
               <nav class="px-3 space-y-1" aria-label="Menu Administrator">
                 ${menuItems.map(item => {
                   const active = AppState.adminView === item.id;
@@ -2757,7 +2629,6 @@
               </nav>
             </div>
 
-            <!-- Sidebar Bottom Actions -->
             <div class="p-4 border-t border-white/15 space-y-2">
               <button type="button" onclick="openSqlDocsModal()" class="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-amber-200 transition">
                 <i data-lucide="database" class="w-4 h-4"></i>
@@ -2774,15 +2645,12 @@
             </div>
           </aside>
 
-          <!-- Main Content Column -->
           <div class="flex-1 flex flex-col min-w-0">
-            <!-- Top Bar -->
             <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
               <div class="flex items-center gap-3 min-w-0">
                 <button id="admin-sidebar-open" type="button" class="lg:hidden p-2 rounded-xl bg-creamBase border border-slate-200 text-slate-700" aria-label="Buka Sidebar">
                   <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
-                <!-- Breadcrumb -->
                 <nav class="flex items-center gap-1.5 text-xs sm:text-sm min-w-0" aria-label="Breadcrumb">
                   <span class="text-slate-400 font-medium hidden sm:inline">Admin</span>
                   <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 hidden sm:inline"></i>
@@ -2802,7 +2670,6 @@
               </div>
             </header>
 
-            <!-- Active Admin Module Content -->
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
               ${renderActiveAdminView()}
             </main>
@@ -2831,9 +2698,6 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 1: DASHBOARD UTAMA (KPI, Recent Lists, Audit Logs, Monthly Chart)
-    // -------------------------------------------------------------------------
     function renderAdminOverviewView() {
       const db = AppState.db;
       const todayStr = new Date().toISOString().slice(0, 10);
@@ -2845,7 +2709,6 @@
       const totalCategories = db.activity_categories.length;
       const lastUpdatedText = formatDateTimeIndo(db.meta.lastUpdated);
 
-      // Monthly count across 12 months of 2026
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
       const countsByMonth = Array(12).fill(0);
       db.activities.forEach(act => {
@@ -2869,14 +2732,13 @@
               <p class="text-sm text-slate-500">Ringkasan data dinamis masjid, aktivitas terbaru, dan statistik bulanan.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="AppState.adminView='schedules'; AppState.ingScheduleId=null; renderApp();" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs sm:text-sm font-semibold shadow-soft transition">
+              <button type="button" onclick="AppState.adminView='schedules'; AppState.editingScheduleId=null; renderApp();" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs sm:text-sm font-semibold shadow-soft transition">
                 <i data-lucide="plus" class="w-4 h-4 text-amber-300"></i>
                 <span>Tambah Kegiatan</span>
               </button>
             </div>
           </div>
 
-          <!-- KPI Cards (6 required metrics) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
             <div class="bg-white rounded-2xl p-4 border border-emerald-900/10 shadow-xs">
               <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
@@ -2933,9 +2795,7 @@
             </div>
           </div>
 
-          <!-- Chart + Recent Activity Logs -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Monthly Activities Bar Chart -->
             <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card">
               <div class="flex items-center justify-between mb-6">
                 <div>
@@ -2961,7 +2821,6 @@
               </div>
             </div>
 
-            <!-- Recent Admin Audit Logs -->
             <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
@@ -2992,7 +2851,6 @@
             </div>
           </div>
 
-          <!-- Recent Activities & Recent Documentation -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card">
               <div class="flex items-center justify-between mb-4">
@@ -3038,11 +2896,10 @@
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 2: MANAJEMEN PROFIL MASJID (Profile, Facilities, Organization, Preview)
-    // -------------------------------------------------------------------------
     function renderAdminProfileView() {
+      ensureProfileFinanceDefaults(AppState.db);
       const mp = AppState.db.mosque_profile;
+      const fin = mp.finance || {};
       const facilities = AppState.db.mosque_facilities;
       const orgs = [...AppState.db.mosque_organization].sort((a, b) => (a.orderIndex || 99) - (b.orderIndex || 99));
 
@@ -3051,12 +2908,12 @@
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 class="text-2xl font-extrabold text-emeraldDeep">Manajemen Profil Masjid</h1>
-              <p class="text-sm text-slate-500">Perbarui identitas masjid, sejarah, visi-misi, fasilitas, struktur takmir, serta tautan peta.</p>
+              <p class="text-sm text-slate-500">Perbarui identitas masjid, saldo keuangan saat ini, sejarah, visi-misi, fasilitas, struktur takmir, serta tautan peta.</p>
             </div>
             <div class="flex items-center gap-2.5">
               <button id="toggle-profile-preview-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-900/20 bg-white hover:bg-creamCard text-emeraldDeep text-xs sm:text-sm font-semibold transition">
                 <i data-lucide="eye" class="w-4 h-4"></i>
-                <span>${AppState.adminProfilePreview ? 'Tutup Preview' : 'Preview Sebelum Publikasi'}</span>
+                <span>${AppState.adminProfilePreview ? 'Sembunyikan Preview' : 'Tampilkan Preview'}</span>
               </button>
               <button type="button" onclick="goToPublic('profile')" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emeraldSoft text-emeraldDeep text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition">
                 <i data-lucide="external-link" class="w-4 h-4"></i>
@@ -3068,8 +2925,8 @@
           ${AppState.adminProfilePreview ? `
             <div class="bg-creamCard rounded-2xl p-6 border-2 border-goldAccent shadow-soft space-y-4">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-goldAccent text-slate-950 text-xs font-bold">Mode Preview Profil Masjid</span>
-                <span class="text-xs text-slate-600">Tampilan pratinjau data tersimpan saat ini</span>
+                <span class="px-3 py-1 rounded-full bg-goldAccent text-slate-950 text-xs font-bold">Jendela Preview Profil Masjid</span>
+                <span class="text-xs text-slate-600">Pratinjau langsung data tersimpan</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-white p-5 rounded-2xl border border-slate-200/70">
                 <img src="${escapeHtml(mp.bannerImage)}" alt="Banner Preview" class="w-full h-44 object-cover rounded-xl" />
@@ -3077,6 +2934,9 @@
                   <div class="font-arabic text-xl text-emeraldMain">${escapeHtml(mp.arabicCalligraphy)}</div>
                   <h2 class="text-2xl font-extrabold text-emeraldDeep">${escapeHtml(mp.name)}</h2>
                   <p class="text-sm font-medium text-goldBright">${escapeHtml(mp.tagline)}</p>
+                  <div class="p-3 rounded-xl bg-emeraldSoft border border-emerald-200/70 text-xs text-emeraldDeep">
+                    <strong>Saldo Keuangan Saat Ini:</strong> ${escapeHtml(fin.currentBalance || '-')} (${escapeHtml(fin.lastUpdatedLabel || '')})
+                  </div>
                   <p class="text-sm text-slate-600 line-clamp-3">${escapeHtml(mp.history)}</p>
                   <div class="text-xs text-slate-500 pt-1">
                     Ketua Takmir: <strong>${escapeHtml(mp.identity.headOfTakmir)}</strong> • WA: <strong>${escapeHtml(mp.identity.whatsapp)}</strong> • Kota: <strong>${escapeHtml(mp.identity.cityRegency)}</strong>
@@ -3086,9 +2946,8 @@
             </div>
           ` : ''}
 
-          <!-- Main Profile Form -->
           <form id="admin-profile-form" class="bg-white rounded-2xl p-6 sm:p-8 border border-emerald-900/10 shadow-card space-y-6">
-            <h2 class="text-lg font-bold text-emeraldDeep border-b border-slate-100 pb-3">Informasi Utama &amp; Identitas Masjid</h2>
+            <h2 class="text-lg font-bold text-emeraldDeep border-b border-slate-100 pb-3">Jendela Edit Profil &amp; Identitas Masjid</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -3098,6 +2957,40 @@
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Slogan / Tagline Masjid</label>
                 <input id="mp-tagline" type="text" value="${escapeHtml(mp.tagline)}" class="w-full px-3.5 py-2.5 rounded-xl bg-creamBase border border-slate-300 focus:border-emeraldMain focus:bg-white focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="bg-creamBase rounded-2xl p-5 border border-goldAccent/30 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="wallet" class="w-4 h-4 text-emeraldMain"></i>
+                  <h3 class="text-sm font-extrabold uppercase tracking-wider text-emeraldDeep">Informasi Saldo Keuangan Saat Ini</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-goldBright">Tampil di Halaman Profil Publik</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Saldo Keuangan Saat Ini *</label>
+                  <input id="mp-fin-current" type="text" value="${escapeHtml(fin.currentBalance || '')}" placeholder="mis. Rp 48.500.000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emeraldMain focus:outline-none text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Saldo Kas Tunai</label>
+                  <input id="mp-fin-cash" type="text" value="${escapeHtml(fin.cashBalance || '')}" placeholder="mis. Rp 6.250.000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emeraldMain focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Saldo Rekening Bank</label>
+                  <input id="mp-fin-bank" type="text" value="${escapeHtml(fin.bankBalance || '')}" placeholder="mis. Rp 42.250.000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emeraldMain focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Tanggal / Periode Saldo</label>
+                  <input id="mp-fin-date" type="text" value="${escapeHtml(fin.lastUpdatedLabel || '')}" placeholder="mis. 8 Desember 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emeraldMain focus:outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Catatan Transparansi Keuangan</label>
+                <input id="mp-fin-notes" type="text" value="${escapeHtml(fin.notes || '')}" placeholder="Keterangan singkat mengenai kas masjid..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emeraldMain focus:outline-none text-sm" />
               </div>
             </div>
 
@@ -3151,7 +3044,6 @@
               </div>
             </div>
 
-            <!-- Banner Image Upload & Maps -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
               <div class="space-y-2.5">
                 <label class="block text-xs font-bold uppercase text-slate-700">Foto Utama / Banner Masjid</label>
@@ -3180,7 +3072,6 @@
             </div>
           </form>
 
-          <!-- Fasilitas Masjid CRUD -->
           <div class="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-900/10 shadow-card space-y-5">
             <h2 class="text-lg font-bold text-emeraldDeep">Kelola Fasilitas Masjid</h2>
             <form id="add-facility-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-creamBase p-4 rounded-2xl border border-slate-200/80">
@@ -3213,11 +3104,10 @@
             </div>
           </div>
 
-          <!-- Struktur Organisasi Takmir CRUD -->
           <div class="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-900/10 shadow-card space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-lg font-bold text-emeraldDeep">Kelola Struktur Organisasi Takmir</h2>
-              ${AppState.ingOrgId ? `
+              ${AppState.editingOrgId ? `
                 <button type="button" onclick="cancelEditOrgMember()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
                   <i data-lucide="x" class="w-3.5 h-3.5"></i>
                   <span>Batal Edit Pengurus</span>
@@ -3328,9 +3218,6 @@
       renderApp();
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 3: MANAJEMEN JADWAL KEGIATAN (Full CRUD + Search/Filter/Sort/Page)
-    // -------------------------------------------------------------------------
     function renderAdminSchedulesView() {
       const editingItem = AppState.editingScheduleId
         ? AppState.db.activities.find(a => a.id === AppState.editingScheduleId)
@@ -3338,7 +3225,6 @@
 
       const categories = AppState.db.activity_categories;
 
-      // Filter & sort
       let list = [...AppState.db.activities];
       if (AppState.adminScheduleCategory !== 'all') {
         list = list.filter(a => a.categoryId === AppState.adminScheduleCategory);
@@ -3401,7 +3287,6 @@
             ` : ''}
           </div>
 
-          <!-- Create / Edit Form -->
           <form id="admin-schedule-form" class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 class="text-base font-bold text-emeraldDeep">
@@ -3492,7 +3377,6 @@
             </div>
           </form>
 
-          <!-- Filter & Data Table -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-900/10 shadow-card space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <input id="adm-sched-search" type="text" value="${escapeHtml(AppState.adminScheduleSearch)}" placeholder="Cari kegiatan / pemateri..." class="px-3.5 py-2 rounded-xl bg-creamBase border border-slate-200 text-sm" />
@@ -3568,7 +3452,6 @@
                 </table>
               </div>
 
-              <!-- Pagination -->
               <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
                 <span>Menampilkan ${startIdx + 1}–${Math.min(startIdx + pageSize, totalItems)} dari ${totalItems} kegiatan</span>
                 <div class="flex items-center gap-1.5">
@@ -3620,9 +3503,6 @@
       renderApp();
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 4: MANAJEMEN DOKUMENTASI (Multi-Photo Upload, Video/YT, Albums)
-    // -------------------------------------------------------------------------
     function renderAdminDocumentationView() {
       const docs = [...AppState.db.documentations].sort((a, b) => (a.displayOrder || 99) - (b.displayOrder || 99));
       const albums = [...AppState.db.documentation_albums].sort((a, b) => (a.displayOrder || 99) - (b.displayOrder || 99));
@@ -3660,7 +3540,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Upload / Edit Photo or Video Form -->
             <form id="admin-doc-form" class="lg:col-span-7 bg-white rounded-2xl p-6 border ${editingDoc ? 'border-goldAccent ring-2 ring-goldAccent/25' : 'border-emerald-900/10'} shadow-card space-y-4">
               <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h2 class="text-base font-bold text-emeraldDeep">
@@ -3741,7 +3620,6 @@
               </button>
             </form>
 
-            <!-- Create Album Form -->
             <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card space-y-4">
               <h2 class="text-base font-bold text-emeraldDeep border-b border-slate-100 pb-3">Buat Album Dokumentasi</h2>
               <form id="admin-album-form" class="space-y-3">
@@ -3788,7 +3666,6 @@
             </div>
           </div>
 
-          <!-- Media Library Grid -->
           <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-lg font-bold text-emeraldDeep">Media Library (${docs.length} Item)</h2>
@@ -3897,9 +3774,6 @@
       renderApp();
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 5: MANAJEMEN KATEGORI KEGIATAN (CRUD)
-    // -------------------------------------------------------------------------
     function renderAdminCategoriesView() {
       const categories = AppState.db.activity_categories;
       const editingCat = AppState.editingCategoryId
@@ -3986,9 +3860,6 @@
       renderApp();
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 6: MANAJEMEN PENGATURAN WEBSITE
-    // -------------------------------------------------------------------------
     function renderAdminSettingsView() {
       const ws = AppState.db.website_settings;
       return `
@@ -4076,9 +3947,6 @@
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // ADMIN 7: MANAJEMEN ADMINISTRATOR (RBAC: Super Admin vs Editor) & AUDIT LOG
-    // -------------------------------------------------------------------------
     function renderAdminUsersView() {
       const canManageUsers = isSuperAdmin();
       const users = AppState.db.users;
@@ -4100,7 +3968,7 @@
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-start gap-3">
               <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
               <div>
-                <strong>Akses Terbatas (Role: Editor):</strong> Akun dengan peran <em>Editor</em> dapat mengelola profil, jadwal kegiatan, dan dokumentasi, namun tidak memiliki hak akses untuk menambah/mengubah akun administrator atau status keamanan akun.
+                <strong>Akses Terbatas (Role: Editor):</strong> Akun dengan peran <em>Editor</em> dapat mengelola profil, jadwal kegiatan, dan dokumentasi, namun tidak dapat mengelola akun administrator atau status keamanan akun.
               </div>
             </div>
           ` : `
@@ -4125,7 +3993,6 @@
             </form>
           `}
 
-          <!-- Admin Users Table -->
           <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card">
             <h2 class="text-base font-bold text-emeraldDeep mb-4">Daftar Administrator (${users.length})</h2>
             <div class="overflow-x-auto">
@@ -4175,7 +4042,6 @@
             </div>
           </div>
 
-          <!-- Full Audit Log -->
           <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-card">
             <h2 class="text-base font-bold text-emeraldDeep mb-4">Riwayat Aktivitas Administrator (Audit Log)</h2>
             <div class="space-y-2.5 max-h-96 overflow-y-auto">
@@ -4264,9 +4130,6 @@
       }, 30);
     }
 
-    // =========================================================================
-    // BIND ADMIN SHELL & SUB-VIEW EVENTS
-    // =========================================================================
     function bindAdminShellEvents() {
       const openBtn = document.getElementById('admin-sidebar-open');
       const closeBtn = document.getElementById('admin-sidebar-close');
@@ -4323,7 +4186,6 @@
     }
 
     function bindAdminSubViewEvents() {
-      // 1. Profile View Events
       const previewToggle = document.getElementById('toggle-profile-preview-btn');
       if (previewToggle) {
         previewToggle.addEventListener('click', () => {
@@ -4339,7 +4201,6 @@
           if (!file) return;
           try {
             const comp = await compressImageFile(file, 1100, 0.78);
-            document.getElementById('mp-banner-data') && (document.getElementById('mp-banner-data').value = comp.dataUrl);
             document.getElementById('mp-banner-url').value = comp.dataUrl;
             document.getElementById('mp-banner-preview').src = comp.dataUrl;
             showToast(`Banner dikompresi (~${comp.approxKb} KB). Klik Simpan Perubahan untuk menyimpan.`, 'info');
@@ -4355,9 +4216,15 @@
           e.preventDefault();
           if (!requireAuthForAdminMutation()) return;
 
+          ensureProfileFinanceDefaults(AppState.db);
           const mp = AppState.db.mosque_profile;
-          mp.name = document.getElementById('mp-name').value.trim() || '[NAMA MASJID]';
+          mp.name = document.getElementById('mp-name').value.trim() || 'Masjid Ar-Taqwa, Tawangargo - Karangploso';
           mp.tagline = document.getElementById('mp-tagline').value.trim();
+          mp.finance.currentBalance = document.getElementById('mp-fin-current').value.trim() || '[SALDO KEUANGAN SAAT INI]';
+          mp.finance.cashBalance = document.getElementById('mp-fin-cash').value.trim();
+          mp.finance.bankBalance = document.getElementById('mp-fin-bank').value.trim();
+          mp.finance.lastUpdatedLabel = document.getElementById('mp-fin-date').value.trim();
+          mp.finance.notes = document.getElementById('mp-fin-notes').value.trim();
           mp.identity.cityRegency = document.getElementById('mp-city').value.trim();
           mp.identity.yearFounded = document.getElementById('mp-year').value.trim();
           mp.identity.headOfTakmir = document.getElementById('mp-head').value.trim();
@@ -4374,9 +4241,9 @@
           mp.mapsEmbedUrl = document.getElementById('mp-maps-embed').value.trim() || mp.mapsEmbedUrl;
           mp.updatedAt = new Date().toISOString();
 
-          addAuditLog('UPDATE_PROFILE', 'Profil Masjid', `Memperbarui profil dan identitas ${mp.name}.`);
+          addAuditLog('UPDATE_PROFILE', 'Profil Masjid', `Memperbarui profil, saldo keuangan (${mp.finance.currentBalance}), dan identitas ${mp.name}.`);
           persistDb();
-          showToast('Profil masjid berhasil disimpan dan disinkronkan ke website publik!', 'success');
+          showToast('Profil masjid & informasi saldo keuangan berhasil disimpan!', 'success');
           renderApp();
         });
       }
@@ -4456,6 +4323,95 @@
         });
       }
 
+      const schedImgFile = document.getElementById('sched-img-file');
+      if (schedImgFile) {
+        schedImgFile.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const comp = await compressImageFile(file, 960, 0.76);
+            document.getElementById('sched-img-data').value = comp.dataUrl;
+            document.getElementById('sched-img-preview').src = comp.dataUrl;
+            showToast(`Foto kegiatan dikompresi (~${comp.approxKb} KB).`, 'info');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+      }
+
+      const schedForm = document.getElementById('admin-schedule-form');
+      if (schedForm) {
+        schedForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireAuthForAdminMutation()) return;
+
+          const title = document.getElementById('sched-title').value.trim();
+          const categoryId = document.getElementById('sched-category').value;
+          const publishStatus = document.getElementById('sched-publish').value;
+          const date = document.getElementById('sched-date').value;
+          const startTime = document.getElementById('sched-start').value;
+          const endTime = document.getElementById('sched-end').value;
+          const status = document.getElementById('sched-status').value;
+          const speaker = document.getElementById('sched-speaker').value.trim();
+          const location = document.getElementById('sched-location').value.trim();
+          const description = document.getElementById('sched-desc').value.trim();
+          const image = document.getElementById('sched-img-data').value || makePlaceholderImage(title, '#064E3B', '#C59B27', '');
+
+          if (!title || !date || !description) {
+            showToast('Nama kegiatan, tanggal, dan deskripsi wajib diisi.', 'error');
+            return;
+          }
+
+          const now = new Date().toISOString();
+
+          if (AppState.editingScheduleId) {
+            const idx = AppState.db.activities.findIndex(a => a.id === AppState.editingScheduleId);
+            if (idx !== -1) {
+              AppState.db.activities[idx] = {
+                ...AppState.db.activities[idx],
+                title,
+                categoryId,
+                publishStatus,
+                date,
+                startTime,
+                endTime,
+                status,
+                speaker,
+                location,
+                description,
+                image,
+                updatedAt: now
+              };
+              addAuditLog('UPDATE_ACTIVITY', 'Jadwal Kegiatan', `Mengubah jadwal kegiatan: ${title}`);
+              showToast('Jadwal kegiatan berhasil diperbarui!', 'success');
+            }
+            AppState.editingScheduleId = null;
+          } else {
+            AppState.db.activities.unshift({
+              id: 'act-' + Date.now(),
+              title,
+              categoryId,
+              publishStatus,
+              date,
+              startTime,
+              endTime,
+              status,
+              speaker,
+              location,
+              description,
+              image,
+              createdAt: now,
+              updatedAt: now
+            });
+            addAuditLog('CREATE_ACTIVITY', 'Jadwal Kegiatan', `Menambahkan jadwal kegiatan baru: ${title}`);
+            showToast('Jadwal kegiatan baru berhasil ditambahkan!', 'success');
+          }
+
+          persistDb();
+          renderApp();
+        });
+      }
+
       const admSchedSearch = document.getElementById('adm-sched-search');
       if (admSchedSearch) {
         admSchedSearch.addEventListener('input', (e) => {
@@ -4476,7 +4432,6 @@
       const admSchedSort = document.getElementById('adm-sched-sort');
       if (admSchedSort) admSchedSort.addEventListener('change', (e) => { AppState.adminScheduleSort = e.target.value; renderApp(); });
 
-      // 3. Documentation & Album Events
       const docForm = document.getElementById('admin-doc-form');
       if (docForm) {
         docForm.addEventListener('submit', async (e) => {
@@ -4638,7 +4593,6 @@
         });
       }
 
-      // 4. Categories CRUD Events
       const catForm = document.getElementById('admin-category-form');
       if (catForm) {
         catForm.addEventListener('submit', (e) => {
@@ -4678,7 +4632,6 @@
         });
       }
 
-      // 5. Website Settings Events
       const logoFile = document.getElementById('ws-logo-file');
       if (logoFile) {
         logoFile.addEventListener('change', async (e) => {
@@ -4723,7 +4676,6 @@
         });
       }
 
-      // 6. Admin Users (RBAC) Events
       const userForm = document.getElementById('admin-user-form');
       if (userForm) {
         userForm.addEventListener('submit', async (e) => {
@@ -4767,9 +4719,6 @@
       }
     }
 
-    // =========================================================================
-    // DOKUMENTASI TEKNIS, SQL SCHEMA & BACKUP / RESTORE MODAL
-    // =========================================================================
     function openSqlDocsModal() {
       const sqlSchemaText = `-- SKEMA DATABASE RELASIONAL SISTEM INFORMASI MASJID (PostgreSQL / MySQL)
 CREATE TABLE users (
@@ -4795,6 +4744,7 @@ CREATE TABLE mosque_profile (
   vision TEXT,
   mission_json JSON,
   identity_json JSON,
+  finance_json JSON,
   banner_image TEXT,
   maps_embed_url TEXT,
   maps_external_url TEXT,
@@ -4918,14 +4868,13 @@ CREATE TABLE audit_logs (
         </div>
 
         <div class="p-6 space-y-6 max-h-[78vh] overflow-y-auto text-sm">
-          <!-- Initial Setup & RBAC Guidance -->
           <div class="bg-creamBase rounded-2xl p-4 border border-goldAccent/30 space-y-2">
             <div class="font-bold text-emeraldDeep flex items-center gap-2">
               <i data-lucide="key-round" class="w-4 h-4 text-goldBright"></i>
               <span>Panduan Akun Awal &amp; Role-Based Access Control (RBAC)</span>
             </div>
             <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
-              Password disimpan menggunakan hash <strong>SHA-256 + salt unik per akun</strong> (bukan teks polos). Untuk keamanan produksi, ubah kredensial awal melalui menu <strong>Administrator &amp; RBAC</strong> atau gunakan variabel lingkungan (<code class="bg-white px-1.5 py-0.5 rounded border">DATABASE_URL</code>, <code class="bg-white px-1.5 py-0.5 rounded border">JWT_SECRET</code>) saat menghubungkan ke backend PostgreSQL/MySQL/Supabase.
+              Password disimpan menggunakan hash <strong>SHA-256 + salt unik per akun</strong>. Untuk keamanan produksi, ubah kredensial awal melalui menu <strong>Administrator &amp; RBAC</strong> atau gunakan variabel lingkungan saat menghubungkan ke backend PostgreSQL/MySQL/Supabase.
             </p>
             <ul class="text-xs text-slate-700 list-disc pl-5 space-y-1">
               <li><strong>Super Admin</strong> (username: <code class="font-bold">superadmin</code>): Akses penuh ke seluruh modul, manajemen akun administrator, dan pengaturan keamanan.</li>
@@ -4933,7 +4882,6 @@ CREATE TABLE audit_logs (
             </ul>
           </div>
 
-          <!-- Backup / Export / Reset Controls -->
           <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
             <div>
               <div class="font-bold text-slate-900 text-sm">Backup &amp; Pemulihan Database (JSON Snapshot)</div>
@@ -4951,7 +4899,6 @@ CREATE TABLE audit_logs (
             </div>
           </div>
 
-          <!-- SQL DDL Script -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <span class="font-bold text-emeraldDeep text-xs uppercase tracking-wider">10 Tabel Relasional (SQL DDL)</span>
@@ -5016,7 +4963,6 @@ CREATE TABLE audit_logs (
       renderApp();
     }
 
-    // Boot Application
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
