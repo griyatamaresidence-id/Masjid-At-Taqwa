@@ -433,7 +433,7 @@
     async function createDefaultDatabase() {
       const now = new Date().toISOString();
       const adminAuth = await hashPassword('AdminMasjid#2026');
-      const editorAuth = await hashPassword('EditorMasjid#2026');
+      const orAuth = await hashPassword('orMasjid#2026');
 
       return {
         meta: {
@@ -458,12 +458,12 @@
           {
             id: 'usr-2',
             name: 'Tim Media & Dokumentasi',
-            username: 'editor',
-            email: 'editor@masjid.id',
-            role: 'Editor',
+            username: 'or',
+            email: 'or@masjid.id',
+            role: 'or',
             isActive: true,
-            passwordSalt: editorAuth.salt,
-            passwordHash: editorAuth.hash,
+            passwordSalt: orAuth.salt,
+            passwordHash: orAuth.hash,
             lastLogin: null,
             createdAt: now,
             updatedAt: now
@@ -859,13 +859,13 @@
       // Admin Profile Preview toggle
       adminProfilePreview: false,
 
-      // Editing IDs for Admin forms
-      editingScheduleId: null,
-      editingDocId: null,
-      editingOrgId: null,
-      editingAlbumId: null,
-      editingCategoryId: null,
-      editingUserId: null,
+      // ing IDs for Admin forms
+      ingScheduleId: null,
+      ingDocId: null,
+      ingOrgId: null,
+      ingAlbumId: null,
+      ingCategoryId: null,
+      ingUserId: null,
 
       // Calendar cursor (YYYY-MM)
       calendarCursor: '2026-12'
@@ -2568,9 +2568,9 @@
           try {
             const fresh = await createDefaultDatabase();
             AppState.db.users = fresh.users;
-            addAuditLog('RESEED_USERS', 'Autentikasi', 'Memulihkan akun administrator awal (superadmin & editor).');
+            addAuditLog('RESEED_USERS', 'Autentikasi', 'Memulihkan akun administrator awal (superadmin & or).');
             persistDb();
-            showToast('Akun awal (admin@masjid.id / superadmin & editor) telah dipulihkan.', 'success');
+            showToast('Akun awal (admin@masjid.id / superadmin & or) telah dipulihkan.', 'success');
             const errBox = document.getElementById('login-error-box');
             if (errBox) errBox.classList.add('hidden');
           } catch (err) {
@@ -2869,7 +2869,7 @@
               <p class="text-sm text-slate-500">Ringkasan data dinamis masjid, aktivitas terbaru, dan statistik bulanan.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="AppState.adminView='schedules'; AppState.editingScheduleId=null; renderApp();" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs sm:text-sm font-semibold shadow-soft transition">
+              <button type="button" onclick="AppState.adminView='schedules'; AppState.ingScheduleId=null; renderApp();" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMain text-white text-xs sm:text-sm font-semibold shadow-soft transition">
                 <i data-lucide="plus" class="w-4 h-4 text-amber-300"></i>
                 <span>Tambah Kegiatan</span>
               </button>
@@ -3217,7 +3217,7 @@
           <div class="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-900/10 shadow-card space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-lg font-bold text-emeraldDeep">Kelola Struktur Organisasi Takmir</h2>
-              ${AppState.editingOrgId ? `
+              ${AppState.ingOrgId ? `
                 <button type="button" onclick="cancelEditOrgMember()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
                   <i data-lucide="x" class="w-3.5 h-3.5"></i>
                   <span>Batal Edit Pengurus</span>
